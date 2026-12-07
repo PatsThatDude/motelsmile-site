@@ -19,7 +19,7 @@
   ].map(s => s.map(([k, say]) => ({ src: "img/megan/ledge-" + k + ".webp" + V, say })));
 
   const css = `
-  .jx .jx-mg{cursor:pointer;position:absolute;left:58.5%;top:12.93%;width:27.99%;height:65.4%;z-index:5;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .jx .jx-mg{cursor:pointer;position:absolute;left:59.3%;top:7.6%;width:26.4%;height:61.6%;z-index:5;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
   .jx .jx-mg img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;pointer-events:none;transition:opacity .25s}
   .jx .jx-mg::after{content:"";position:absolute;left:14%;right:14%;bottom:1.5%;height:4%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.55),transparent);z-index:-1}
   .jx .jx-mg svg{position:absolute;left:8.7%;top:8.4%;width:82.6%;height:88.8%;pointer-events:none;overflow:visible}
@@ -29,7 +29,7 @@
   @keyframes mgshake{25%{transform:translate(-1.2%,0) rotate(-.6deg)}75%{transform:translate(1.2%,0) rotate(.6deg)}}
   .jx.other .jx-mg{display:none}
   .jx .jx-pan{z-index:7}
-  .jx:not(.other) .jx-bn{left:84%;width:10%}   /* binoculars: only the part showing past Megan's jar is the "look through" hit area */
+  .jx .jx-bn{display:none}   /* Pat: binoculars removed from the ledge for now (painted out of the plates); Megan stands there */
   .mg-say{position:absolute;z-index:6;transform:translate(-50%,-100%);background:#0d0b12;color:#fff;border:2px solid #9aa7ff;border-radius:14px;padding:7px 12px;font:600 15px/1.2 system-ui,sans-serif;white-space:nowrap;box-shadow:0 0 18px rgba(130,150,255,.45);pointer-events:none;opacity:0;transition:opacity .2s}
   .mg-say.on{opacity:1}
   .mg-shard{position:fixed;z-index:80;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(170,200,255,.35));clip-path:polygon(0 0,100% 30%,60% 100%);pointer-events:none;transition:transform 1.1s cubic-bezier(.2,.7,.3,1),opacity 1.1s}`;
