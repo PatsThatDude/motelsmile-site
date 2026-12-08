@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const jx = $("jx"), box = $("jx-box");
   if (!jx || !box) return;
-  const V = "?v=1";
+  const V = "?v=2";
   const RM = matchMedia("(prefers-reduced-motion:reduce)").matches;
   const L = [
     [["s0-1", "Oh. Hi."], ["s0-2", "Take your time."], ["s0-3", "I'm not stuck. I'm waiting."], ["s0-4", "You gonna stare or help?"], ["s0-5", "Nice jar, right?"]],
