@@ -431,7 +431,9 @@
       last = key;
       if (ready || ++n > 60) {
         clearInterval(t);
-        if (seen && !force) bandBtn(); else start();
+        const begin = () => { if (seen && !force) bandBtn(); else start(); };
+        // the plain homepage covers the site first; the roof intro waits until someone goes up (Pat, 2026-12-13)
+        if (window.MSHomeOpen) addEventListener("ms-home-close", begin, { once: true }); else begin();
         document.documentElement.classList.remove("ms-pre");
         // re-frame once everything has loaded, in case the roof fit shifted
         const refit = () => { if (live && !st.classList.contains("ms-cam")) setCam(cam()); };
