@@ -44,7 +44,7 @@
   #home .hm-heads{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(980px,96%);height:62%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:1}
   #home .hm-heads img{width:34%;margin:0 -2.5%;aspect-ratio:4/5;object-fit:cover;mix-blend-mode:lighten;
     -webkit-mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%)}
-  #home .hm-heads img.mid{margin-top:5.5%;z-index:2}
+  #home .hm-heads img{margin-top:6%}#home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:hmGrain .9s steps(4) infinite}
@@ -107,7 +107,7 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:100svh}#home .hm-vid{height:58%;object-position:56% 40%}#home .hm-heads{top:3%;width:118%;height:46%}#home .hm-heads img{width:36%;margin:0 -4%}
+    #home .hm-hero{min-height:100svh}#home .hm-vid{height:58%;object-position:56% 40%}#home .hm-heads{top:3%;width:118%;height:46%}#home .hm-heads img{width:36%;margin:7% -4% 0}#home .hm-heads img.mid{margin-top:0}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
