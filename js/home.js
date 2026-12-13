@@ -37,10 +37,18 @@
   #home .hm-roofbtn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid #3a3a44;border-radius:999px;color:#ececef;white-space:nowrap}
   #home .hm-roofbtn:hover{border-color:#fff}
   #home .hm-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;
-    background:radial-gradient(70% 60% at 62% 45%,#26262b 0%,#141417 55%,#0b0b0d 100%)}
+    background:radial-gradient(60% 70% at 64% 40%,#2c2c31 0%,#18181b 55%,#0d0d0f 100%)}
   #home .hm-band{position:absolute;inset:0;pointer-events:none}
-  #home .hm-band img{position:absolute;filter:grayscale(1) contrast(1.12) brightness(.95);display:block}
-  #home .hm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 38%,transparent 62%),linear-gradient(transparent 70%,#0b0b0d 100%);pointer-events:none}
+  #home .hm-band img{position:absolute;filter:grayscale(1) contrast(1.08) brightness(.93) blur(.35px);display:block}
+  #home .hm-floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#1d1d21,#161619 40%,#0f0f11);box-shadow:0 -40px 60px -20px rgba(255,255,255,.03) inset}
+  #home .hm-floor::before{content:"";position:absolute;left:0;right:0;top:-80px;height:160px;background:linear-gradient(transparent,rgba(0,0,0,.18) 50%,transparent)}
+  #home .hm-sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,transparent);filter:blur(2px)}
+  #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    animation:hmGrain .9s steps(4) infinite}
+  @keyframes hmGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
+  @media (prefers-reduced-motion:reduce){#home .hm-grain{animation:none}}
+  #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 90% at 62% 45%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 36%,transparent 58%),linear-gradient(transparent 80%,#0b0b0d 100%);pointer-events:none}
   #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:9vh}
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
@@ -93,9 +101,9 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:100svh;align-items:flex-end}
-    #home .hm-hero::after{background:linear-gradient(transparent 40%,rgba(11,11,13,.85) 56%,#0b0b0d 66%)}
-    #home .hm-hero .hm-wrap{padding-bottom:40px}
+    #home .hm-hero{display:block;min-height:0}#home .hm-band{position:relative;inset:auto;height:54svh}#home .hm-grain{inset:0}
+    #home .hm-hero::after{background:radial-gradient(90% 60% at 50% 30%,transparent 55%,rgba(0,0,0,.5) 100%),linear-gradient(transparent 85%,#0b0b0d)}
+    #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
     #home .hm-about{grid-template-columns:1fr;gap:28px}
     #home .hm-show{grid-template-columns:84px 1fr}
@@ -119,7 +127,7 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <div class="hm-band" aria-hidden="true"></div>
+    <div class="hm-band" aria-hidden="true"></div><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel<br>Smile</h1>
@@ -164,19 +172,25 @@
 
   // the three of us in black and white, same line-up as the roof edge (Pat back-left, Jacob middle, Jordan front-right)
   const SP = [
-    ["pat", "img/band/fn-pat.webp?v=4", 261 / 520, .83, -.105, -.29, 1],
-    ["jac", "img/band/fn-jac.webp?v=17", 157 / 520, .894, -.045, 0, 2],
-    ["jor", "img/band/fn-jor.webp?v=8", 223 / 520, 1, .025, .31, 3]
+    // one line, same depth (Pat: no cascade on a plain backdrop); real heights: Pat = Jordan, Jacob 1 in shorter; shoulders overlap a little
+    ["pat", "img/band/fn-pat.webp?v=4", 261 / 520, 1, 0, -.25, 2],
+    ["jac", "img/band/fn-jac.webp?v=17", 157 / 520, .9725, 0, .01, 1],
+    ["jor", "img/band/fn-jor.webp?v=8", 223 / 520, .97, 0, .265, 3]
   ];
   const bandBox = el.querySelector(".hm-band");
-  const imgs = SP.map(([k, src, , , , , z]) => { const i = new Image(); i.src = src; i.alt = ""; i.style.zIndex = z; bandBox.appendChild(i); return i; });
+  const floor = document.createElement("div"); floor.className = "hm-floor"; bandBox.appendChild(floor);
+  const shads = SP.map(() => { const d = document.createElement("i"); d.className = "hm-sh"; bandBox.appendChild(d); return d; });
+  const imgs = SP.map(([k, src, , , , , z]) => { const i = new Image(); i.src = src; i.alt = ""; i.style.zIndex = z + 1; bandBox.appendChild(i); return i; });
   function place() {
     const W = bandBox.clientWidth, Hh = bandBox.clientHeight, ph = W < 760;
-    const H = Math.min(Hh * (ph ? .5 : .86), W * (ph ? .92 : .5));
-    const cx = W * (ph ? .5 : .66), base = Hh * (ph ? .56 : .99);
+    const H = Math.min(Hh * (ph ? .84 : .74), W * (ph ? .95 : .55));
+    const cx = W * (ph ? .5 : .66), base = Hh * (ph ? .95 : .9);
+    // studio floor: the paper sweep meets the floor a little above our feet
+    Object.assign(floor.style, { top: base - H * .1 + "px" });
     SP.forEach(([, , ar, h, dy, x], i) => {
-      const hh = H * h, w = hh * ar;
-      Object.assign(imgs[i].style, { height: hh + "px", width: w + "px", left: cx + x * H - w / 2 + "px", top: base + dy * H - hh + "px" });
+      const hh = H * h, w = hh * ar, l = cx + x * H - w / 2, t = base + dy * H - hh;
+      Object.assign(imgs[i].style, { height: hh + "px", width: w + "px", left: l + "px", top: t + "px" });
+      Object.assign(shads[i].style, { left: l + w * .02 + "px", width: w * .96 + "px", top: t + hh - H * .03 + "px", height: H * .05 + "px", zIndex: SP[i][6] + 1 });
     });
   }
   place(); addEventListener("resize", place);
