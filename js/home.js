@@ -36,12 +36,12 @@
   #home nav ul a:hover{color:#fff}
   #home .hm-roofbtn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid #3a3a44;border-radius:999px;color:#ececef;white-space:nowrap}
   #home .hm-roofbtn:hover{border-color:#fff}
-  #home .hm-hero{position:relative;min-height:max(100vh,640px);display:flex;align-items:flex-end;overflow:hidden;
+  #home .hm-hero{position:relative;min-height:min(820px,92vh);display:flex;align-items:center;overflow:hidden;
     background:#000}
   /* layout 1 (Pat): text on the left with our three heads above MOTEL SMILE; the live video fills the empty right side, fading in from the left */
   #home .hm-vid{position:absolute;right:0;top:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:50% 45%;pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%)}
-  #home .hm-heads{display:flex;align-items:flex-start;width:min(520px,100%);margin:0 0 4px -6px;pointer-events:none;justify-content:flex-start}
+  #home .hm-heads{display:flex;align-items:flex-start;width:min(520px,100%);margin:0 0 -48px -6px;pointer-events:none;justify-content:flex-start}
   #home .hm-heads img{width:40%;margin:9% -8% 0;aspect-ratio:4/5;object-fit:cover}
   #home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
@@ -50,7 +50,7 @@
   @keyframes hmGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
   @media (prefers-reduced-motion:reduce){#home .hm-grain{animation:none}}
   #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(100% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 70%,rgba(11,11,13,.7) 88%,#0b0b0d 100%);pointer-events:none}
-  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding:28px 24px 48px}
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   #home .hm-lede{margin:18px 0 28px;font-size:18px;color:#c9c9d1;max-width:30ch}
@@ -105,7 +105,7 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:100svh}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:24px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center}
+    #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
