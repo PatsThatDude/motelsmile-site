@@ -38,17 +38,13 @@
   #home .hm-roofbtn:hover{border-color:#fff}
   #home .hm-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;
     background:radial-gradient(60% 70% at 64% 40%,#2c2c31 0%,#18181b 55%,#0d0d0f 100%)}
-  #home .hm-band{position:absolute;inset:0;pointer-events:none}
-  #home .hm-band img{position:absolute;filter:grayscale(1) contrast(1.08) brightness(.93) blur(.35px);display:block}
-  #home .hm-floor{position:absolute;left:0;right:0;bottom:0;background:linear-gradient(#1d1d21,#161619 40%,#0f0f11);box-shadow:0 -40px 60px -20px rgba(255,255,255,.03) inset}
-  #home .hm-floor::before{content:"";position:absolute;left:0;right:0;top:-80px;height:160px;background:linear-gradient(transparent,rgba(0,0,0,.18) 50%,transparent)}
-  #home .hm-sh{position:absolute;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.85),rgba(0,0,0,.45) 55%,transparent);filter:blur(2px)}
+  #home .hm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:hmGrain .9s steps(4) infinite}
   @keyframes hmGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
   @media (prefers-reduced-motion:reduce){#home .hm-grain{animation:none}}
-  #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 90% at 62% 45%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(90deg,rgba(11,11,13,.92) 0%,rgba(11,11,13,.55) 36%,transparent 58%),linear-gradient(transparent 80%,#0b0b0d 100%);pointer-events:none}
+  #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 90% at 60% 45%,transparent 50%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.55) 40%,rgba(11,11,13,.15) 70%),linear-gradient(transparent 75%,#0b0b0d 100%);pointer-events:none}
   #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:9vh}
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
@@ -81,11 +77,14 @@
   #home .hm-show .hm-v b{display:block;font-size:18px}
   #home .hm-show .hm-v span{color:#9a9aa5;font-size:14px}
   #home .hm-empty{color:#9a9aa5;font-size:17px;margin:0}
-  #home .hm-about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px}
-  #home .hm-about p{font-size:20px;line-height:1.5;margin:0;color:#dcdce2}
-  #home .hm-mem{list-style:none;margin:0;padding:0}
-  #home .hm-mem li{display:flex;justify-content:space-between;padding:14px 0;border-bottom:1px solid #1d1d22;font-weight:600}
-  #home .hm-mem li span{color:#9a9aa5;font-weight:400}
+  #home .hm-about{display:block}
+  #home .hm-about p{font-size:20px;line-height:1.5;margin:0 0 36px;color:#dcdce2;max-width:48ch}
+  #home .hm-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  #home .hm-mem figure{margin:0}
+  #home .hm-mem img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;border-radius:4px;background:#000}
+  #home .hm-mem figcaption{display:flex;justify-content:space-between;align-items:baseline;padding:12px 2px 0}
+  #home .hm-mem figcaption b{font:800 20px "Inter Tight",Inter,sans-serif}
+  #home .hm-mem figcaption span{color:#9a9aa5;font-size:14px}
   #home form{display:flex;gap:10px;flex-wrap:wrap;max-width:520px}
   #home input[type=email]{flex:1;min-width:220px;font:inherit;color:#fff;background:#141417;border:1px solid #2e2e36;border-radius:999px;padding:13px 18px}
   #home input[type=email]:focus{outline:2px solid #fff;outline-offset:2px}
@@ -101,11 +100,11 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{display:block;min-height:0}#home .hm-band{position:relative;inset:auto;height:54svh}#home .hm-grain{inset:0}
-    #home .hm-hero::after{background:radial-gradient(90% 60% at 50% 30%,transparent 55%,rgba(0,0,0,.5) 100%),linear-gradient(transparent 85%,#0b0b0d)}
+    #home .hm-hero{min-height:88svh}#home .hm-vid{object-position:56% 35%}
+    #home .hm-hero::after{background:linear-gradient(rgba(11,11,13,.25),rgba(11,11,13,.35) 40%,rgba(11,11,13,.9) 72%,#0b0b0d)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
-    #home .hm-about{grid-template-columns:1fr;gap:28px}
+    #home .hm-mem{grid-template-columns:repeat(3,1fr);gap:8px}#home .hm-mem figcaption{display:block}#home .hm-mem figcaption b{display:block;font-size:16px}#home .hm-mem figcaption span{font-size:12px}
     #home .hm-show{grid-template-columns:84px 1fr}
     #home .hm-show .hm-t{grid-column:1/-1}
     #home section.hm-blk{padding:60px 0}
@@ -127,7 +126,7 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <div class="hm-band" aria-hidden="true"></div><div class="hm-grain" aria-hidden="true"></div>
+    <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel<br>Smile</h1>
@@ -154,8 +153,9 @@
       : `<p class="hm-empty">No shows on the calendar right now. The list hears about new dates first.</p>`}
   </div></section>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
+    <h2>The band</h2>
     <p>${esc(band.bio || "")} ${esc(band.tagline || "")}</p>
-    <ul class="hm-mem">${(band.members || []).map(m => `<li>${esc(m.name)}<span>${esc(m.role)}</span></li>`).join("")}</ul>
+    <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=1" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
   <section class="hm-blk hm-nl" id="h-list"><div class="hm-wrap">
     <h2>Mailing list</h2>
@@ -170,30 +170,9 @@
   document.body.appendChild(el);
   root.classList.add("home-on");
 
-  // the three of us in black and white, same line-up as the roof edge (Pat back-left, Jacob middle, Jordan front-right)
-  const SP = [
-    // one line, same depth (Pat: no cascade on a plain backdrop); real heights: Pat = Jordan, Jacob 1 in shorter; shoulders overlap a little
-    ["pat", "img/band/fn-pat.webp?v=4", 261 / 520, 1, 0, -.25, 2],
-    ["jac", "img/band/fn-jac.webp?v=17", 157 / 520, .9725, 0, .01, 1],
-    ["jor", "img/band/fn-jor.webp?v=8", 223 / 520, .97, 0, .265, 3]
-  ];
-  const bandBox = el.querySelector(".hm-band");
-  const floor = document.createElement("div"); floor.className = "hm-floor"; bandBox.appendChild(floor);
-  const shads = SP.map(() => { const d = document.createElement("i"); d.className = "hm-sh"; bandBox.appendChild(d); return d; });
-  const imgs = SP.map(([k, src, , , , , z]) => { const i = new Image(); i.src = src; i.alt = ""; i.style.zIndex = z + 1; bandBox.appendChild(i); return i; });
-  function place() {
-    const W = bandBox.clientWidth, Hh = bandBox.clientHeight, ph = W < 760;
-    const H = Math.min(Hh * (ph ? .84 : .74), W * (ph ? .95 : .55));
-    const cx = W * (ph ? .5 : .66), base = Hh * (ph ? .95 : .9);
-    // studio floor: the paper sweep meets the floor a little above our feet
-    Object.assign(floor.style, { top: base - H * .1 + "px" });
-    SP.forEach(([, , ar, h, dy, x], i) => {
-      const hh = H * h, w = hh * ar, l = cx + x * H - w / 2, t = base + dy * H - hh;
-      Object.assign(imgs[i].style, { height: hh + "px", width: w + "px", left: l + "px", top: t + "px" });
-      Object.assign(shads[i].style, { left: l + w * .02 + "px", width: w * .96 + "px", top: t + hh - H * .03 + "px", height: H * .05 + "px", zIndex: SP[i][6] + 1 });
-    });
-  }
-  place(); addEventListener("resize", place);
+  // hero: our real live footage from the old site (The Warehouse), black and white, muted loop
+  const vid = el.querySelector(".hm-vid");
+  if (vid) { const pl = () => { const p = vid.play(); p && p.catch(() => {}); }; vid.muted = true; pl(); }
 
   // in-page links scroll the homepage
   el.addEventListener("click", e => {
