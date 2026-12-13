@@ -41,7 +41,7 @@
   /* layout 1 (Pat): text on the left with our three heads above MOTEL SMILE; the live video fills the empty right side, fading in from the left */
   #home .hm-vid{position:absolute;right:0;top:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:50% 45%;pointer-events:none;
     -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%)}
-  #home .hm-heads{display:flex;align-items:flex-start;width:min(520px,100%);margin:0 0 -48px -6px;pointer-events:none;justify-content:flex-start}
+  #home .hm-heads{display:flex;align-items:flex-start;width:min(520px,100%);margin:0 0 -48px -6px;pointer-events:none;justify-content:flex-start;position:relative;top:-80px}   /* heads slid up; text stays put */
   #home .hm-heads img{width:40%;margin:9% -8% 0;aspect-ratio:4/5;object-fit:cover}
   #home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
@@ -105,7 +105,7 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center}
+    #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center;top:-24px}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
