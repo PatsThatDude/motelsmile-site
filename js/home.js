@@ -36,16 +36,23 @@
   #home nav ul a:hover{color:#fff}
   #home .hm-roofbtn{all:unset;cursor:pointer;font-size:13px;font-weight:600;padding:8px 14px;border:1px solid #3a3a44;border-radius:999px;color:#ececef;white-space:nowrap}
   #home .hm-roofbtn:hover{border-color:#fff}
-  #home .hm-hero{position:relative;min-height:min(88vh,860px);display:flex;align-items:flex-end;overflow:hidden;
-    background:radial-gradient(60% 70% at 64% 40%,#2c2c31 0%,#18181b 55%,#0d0d0f 100%)}
-  #home .hm-vid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+  #home .hm-hero{position:relative;min-height:max(100vh,640px);display:flex;align-items:flex-end;overflow:hidden;
+    background:#000}
+  /* poster style (Pat): our three heads in a black void up top, the live video fading in from black toward the bottom */
+  #home .hm-vid{position:absolute;left:0;right:0;bottom:0;width:100%;height:68%;object-fit:cover;object-position:50% 45%;pointer-events:none;
+    -webkit-mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.35) 30%,#000 70%);mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.35) 30%,#000 70%)}
+  #home .hm-heads{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(980px,96%);height:62%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:1}
+  #home .hm-heads img{width:34%;margin:0 -2.5%;aspect-ratio:4/5;object-fit:cover;mix-blend-mode:lighten;
+    -webkit-mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%)}
+  #home .hm-heads img.mid{margin-top:5.5%;z-index:2}
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:hmGrain .9s steps(4) infinite}
   @keyframes hmGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
   @media (prefers-reduced-motion:reduce){#home .hm-grain{animation:none}}
-  #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(90% 90% at 60% 45%,transparent 50%,rgba(0,0,0,.6) 100%),linear-gradient(90deg,rgba(11,11,13,.9) 0%,rgba(11,11,13,.55) 40%,rgba(11,11,13,.15) 70%),linear-gradient(transparent 75%,#0b0b0d 100%);pointer-events:none}
-  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:9vh}
+  #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(100% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 70%,rgba(11,11,13,.7) 88%,#0b0b0d 100%);pointer-events:none}
+  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:7vh;text-align:center}
+  #home .hm-hero .hm-btns{justify-content:center}#home .hm-hero .hm-lede{margin-left:auto;margin-right:auto;max-width:40ch}
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   #home .hm-lede{margin:18px 0 28px;font-size:18px;color:#c9c9d1;max-width:30ch}
@@ -100,8 +107,8 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:88svh}#home .hm-vid{object-position:56% 35%}
-    #home .hm-hero::after{background:linear-gradient(rgba(11,11,13,.25),rgba(11,11,13,.35) 40%,rgba(11,11,13,.9) 72%,#0b0b0d)}
+    #home .hm-hero{min-height:100svh}#home .hm-vid{height:58%;object-position:56% 40%}#home .hm-heads{top:3%;width:118%;height:46%}#home .hm-heads img{width:36%;margin:0 -4%}
+    #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
     #home .hm-mem{grid-template-columns:repeat(3,1fr);gap:8px}#home .hm-mem figcaption{display:block}#home .hm-mem figcaption b{display:block;font-size:16px}#home .hm-mem figcaption span{font-size:12px}
@@ -126,7 +133,7 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
+    <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=2" alt=""><img class="mid" src="img/home/head-pat.webp?v=2" alt=""><img src="img/home/head-jacob.webp?v=2" alt=""></div><video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel<br>Smile</h1>
