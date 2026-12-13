@@ -133,7 +133,7 @@
   <header class="hm-hero" id="h-top">
     <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
-      <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=3" alt=""><img class="mid" src="img/home/head-pat.webp?v=3" alt=""><img src="img/home/head-jacob.webp?v=3" alt=""></div>
+      <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=5" alt=""><img class="mid" src="img/home/head-pat.webp?v=5" alt=""><img src="img/home/head-jacob.webp?v=5" alt=""></div>
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel<br>Smile</h1>
       <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
