@@ -38,21 +38,19 @@
   #home .hm-roofbtn:hover{border-color:#fff}
   #home .hm-hero{position:relative;min-height:max(100vh,640px);display:flex;align-items:flex-end;overflow:hidden;
     background:#000}
-  /* poster style (Pat): our three heads in a black void up top, the live video fading in from black toward the bottom */
-  #home .hm-vid{position:absolute;left:0;right:0;bottom:0;width:100%;height:68%;object-fit:cover;object-position:50% 45%;pointer-events:none;
-    -webkit-mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.35) 30%,#000 70%);mask-image:linear-gradient(transparent 0%,rgba(0,0,0,.35) 30%,#000 70%)}
-  #home .hm-heads{position:absolute;left:50%;top:4%;transform:translateX(-50%);width:min(980px,96%);height:62%;display:flex;justify-content:center;align-items:flex-start;pointer-events:none;z-index:1}
-  #home .hm-heads img{width:34%;margin:0 -2.5%;aspect-ratio:4/5;object-fit:cover;mix-blend-mode:lighten;
-    -webkit-mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%);mask-image:radial-gradient(60% 58% at 50% 38%,#000 55%,transparent 100%)}
-  #home .hm-heads img{margin-top:6%}#home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
+  /* layout 1 (Pat): text on the left with our three heads above MOTEL SMILE; the live video fills the empty right side, fading in from the left */
+  #home .hm-vid{position:absolute;right:0;top:0;bottom:0;width:62%;height:100%;object-fit:cover;object-position:50% 45%;pointer-events:none;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%);mask-image:linear-gradient(90deg,transparent 0%,rgba(0,0,0,.5) 22%,#000 48%)}
+  #home .hm-heads{display:flex;align-items:flex-start;width:min(560px,100%);margin:0 0 4px -18px;pointer-events:none}
+  #home .hm-heads img{width:36%;margin:9% -3% 0;aspect-ratio:4/5;object-fit:cover}
+  #home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:hmGrain .9s steps(4) infinite}
   @keyframes hmGrain{0%{transform:translate(0,0)}25%{transform:translate(-3%,2%)}50%{transform:translate(2%,-3%)}75%{transform:translate(-2%,-1%)}}
   @media (prefers-reduced-motion:reduce){#home .hm-grain{animation:none}}
   #home .hm-hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(100% 80% at 50% 60%,transparent 55%,rgba(0,0,0,.55) 100%),linear-gradient(transparent 70%,rgba(11,11,13,.7) 88%,#0b0b0d 100%);pointer-events:none}
-  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:7vh;text-align:center}
-  #home .hm-hero .hm-btns{justify-content:center}#home .hm-hero .hm-lede{margin-left:auto;margin-right:auto;max-width:40ch}
+  #home .hm-hero .hm-wrap{position:relative;z-index:2;width:100%;padding-bottom:9vh}
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   #home .hm-lede{margin:18px 0 28px;font-size:18px;color:#c9c9d1;max-width:30ch}
@@ -107,7 +105,7 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:100svh}#home .hm-vid{height:58%;object-position:56% 40%}#home .hm-heads{top:3%;width:118%;height:46%}#home .hm-heads img{width:36%;margin:7% -4% 0}#home .hm-heads img.mid{margin-top:0}
+    #home .hm-hero{min-height:100svh}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:24px}#home .hm-heads{width:100%;margin-left:-10px}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
@@ -133,8 +131,9 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=2" alt=""><img class="mid" src="img/home/head-pat.webp?v=2" alt=""><img src="img/home/head-jacob.webp?v=2" alt=""></div><video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
+    <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
+      <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=3" alt=""><img class="mid" src="img/home/head-pat.webp?v=3" alt=""><img src="img/home/head-jacob.webp?v=3" alt=""></div>
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel<br>Smile</h1>
       <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
