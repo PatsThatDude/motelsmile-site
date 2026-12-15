@@ -54,6 +54,15 @@
   #home .hm-eyebrow{font-size:12px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5;margin:0 0 14px}
   #home h1{margin:0;font:900 clamp(56px,10vw,128px)/.88 "Inter Tight",Inter,sans-serif;letter-spacing:-.02em;text-transform:uppercase}
   #home .hm-lede{margin:18px 0 28px;font-size:18px;color:#c9c9d1;max-width:30ch}
+  /* left side in the roof's style (Pat): pink neon script sign, mono tag line, neon-tube pills */
+  #home h1.hm-neon{font:400 clamp(72px,9.5vw,138px)/.95 Yellowtail,"Brush Script MT",cursive;text-transform:none;letter-spacing:0;color:#fff;white-space:nowrap;
+    text-shadow:0 0 6px #ff3d7f,0 0 22px #ff3d7f,0 0 44px rgba(255,61,127,.6);transform:rotate(-4deg);transform-origin:0 60%;margin:6px 0 4px;animation:hmBuzz 7s infinite}
+  @keyframes hmBuzz{0%,91%,100%{opacity:1}92%{opacity:.55}93%{opacity:1}95%{opacity:.7}96%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){#home h1.hm-neon{animation:none}}
+  #home .hm-hero .hm-eyebrow{font:400 12px "IBM Plex Mono",ui-monospace,monospace;letter-spacing:.32em;color:#d6f0ff;opacity:.85}
+  #home .hm-hero .hm-lede{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:15px;color:#b3bccd;letter-spacing:.02em}
+  #home .hm-btn.hm-pill{background:rgba(5,6,10,.55);color:#fff;font:400 18px "Tilt Neon",system-ui,sans-serif;padding:10px 20px;border:2.5px solid var(--c);box-shadow:0 0 12px var(--c),inset 0 0 8px rgba(255,255,255,.04);text-shadow:0 0 8px var(--c)}
+  #home .hm-btn.hm-pill svg{filter:drop-shadow(0 0 4px var(--c))}
   #home .hm-btns{display:flex;gap:12px;flex-wrap:wrap}
   #home .hm-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;background:#fff;color:#0b0b0d}
   #home .hm-btn.hm-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #4a4a55}
@@ -107,7 +116,7 @@
     #home nav .hm-roofbtn{margin-left:auto}
     #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center;top:-12px}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
-    #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home .hm-h1{font-size:64px}
+    #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home h1.hm-neon{font-size:clamp(58px,17vw,84px)}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
     #home .hm-mem{grid-template-columns:repeat(3,1fr);gap:8px}#home .hm-mem figcaption{display:block}#home .hm-mem figcaption b{display:block;font-size:16px}#home .hm-mem figcaption span{font-size:12px}
     #home .hm-show{grid-template-columns:84px 1fr}
@@ -135,9 +144,9 @@
     <div class="hm-wrap">
       <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=5" alt=""><img class="mid" src="img/home/head-pat.webp?v=5" alt=""><img src="img/home/head-jacob.webp?v=5" alt=""></div>
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
-      <h1>Motel<br>Smile</h1>
+      <h1 class="hm-neon">Motel Smile</h1>
       <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
-      <div class="hm-btns"><button class="hm-btn" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-ghost" data-to="list">Get on the list</button></div>
+      <div class="hm-btns"><button class="hm-btn hm-pill" style="--c:#3ce6ff" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-pill" style="--c:#ffb23d" data-to="list">Get on the list</button></div>
     </div>
   </header>
   <section class="hm-blk" id="h-music"><div class="hm-wrap">
