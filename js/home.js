@@ -44,6 +44,7 @@
   #home .hm-heads{display:flex;align-items:flex-start;width:min(520px,100%);margin:0 0 -48px -6px;pointer-events:none;justify-content:flex-start;position:relative;top:-40px}   /* heads slid up; text stays put */
   #home .hm-heads img{width:40%;margin:9% -8% 0;aspect-ratio:4/5;object-fit:cover}
   #home .hm-heads img.mid{margin-top:0;z-index:2}   /* Pat higher than Jordan and Jacob */
+  #home .hm-band{display:block;width:min(640px,100%);height:auto;margin:-20px 0 -40px -12px;pointer-events:none;-webkit-mask-image:radial-gradient(75% 85% at 50% 45%,#000 60%,transparent 100%);mask-image:radial-gradient(75% 85% at 50% 45%,#000 60%,transparent 100%)}
   #home .hm-grain{position:absolute;inset:-50%;z-index:1;pointer-events:none;opacity:.16;mix-blend-mode:overlay;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.4 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
     animation:hmGrain .9s steps(4) infinite}
@@ -114,7 +115,7 @@
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
-    #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center;top:-12px}
+    #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center;top:-12px}#home .hm-band{width:calc(100% + 24px);margin:-4px -12px -24px}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home h1.hm-neon{font-size:clamp(58px,17vw,84px)}
     #home .hm-rel{grid-template-columns:1fr;gap:18px}#home .hm-cover{width:120px}
@@ -142,7 +143,7 @@
   <header class="hm-hero" id="h-top">
     <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
     <div class="hm-wrap">
-      <div class="hm-heads" aria-hidden="true"><img src="img/home/head-jordan.webp?v=5" alt=""><img class="mid" src="img/home/head-pat.webp?v=5" alt=""><img src="img/home/head-jacob.webp?v=5" alt=""></div>
+      <img class="hm-band" src="img/home/band-live.webp?v=1" alt="Motel Smile live at The Warehouse: Pat, Jacob and Jordan">
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1 class="hm-neon">Motel Smile</h1>
       <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
