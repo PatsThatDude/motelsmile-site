@@ -113,11 +113,13 @@
   #home .hm-stairs{all:unset;cursor:pointer;color:#ececef;font-weight:600}
   #home .hm-stairs:hover{text-decoration:underline}
 
-  /* photo hero (Pat, 2026-12-22): one real band photo, full width, plain type */
-  #home .hm-hero{min-height:min(860px,94vh);align-items:flex-end}
-  #home .hm-photo{position:absolute;top:0;right:0;width:116%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
-  #home .hm-hero::after{background:linear-gradient(90deg,rgba(5,5,7,.85) 0%,rgba(5,5,7,.45) 38%,transparent 62%),linear-gradient(transparent 45%,rgba(11,11,13,.75) 80%,#0b0b0d 100%)}
-  #home .hm-hero .hm-wrap{padding-bottom:72px}
+  /* photo hero (Pat, 2026-12-22): one real band photo on top, plain text underneath */
+  #home .hm-hero{display:block;min-height:0;background:#0b0b0d}
+  #home .hm-photo{display:block;position:relative}
+  #home .hm-photo img{display:block;width:100%;height:min(64vh,62.5vw);object-fit:cover;object-position:50% 46%;
+    -webkit-mask-image:linear-gradient(#000 70%,transparent 100%);mask-image:linear-gradient(#000 70%,transparent 100%)}
+  #home .hm-hero::after{display:none}
+  #home .hm-hero .hm-wrap{position:relative;z-index:2;padding:0 24px 72px;margin-top:-40px;max-width:1120px;margin-left:auto;margin-right:auto}
   #home .hm-hero h1{font-size:clamp(52px,7vw,104px)}
   #home .hm-hero .hm-eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.22em;color:#d0d0d8;opacity:1}
   #home .hm-hero .hm-lede{font:400 18px Inter,sans-serif;color:#dadae0;letter-spacing:0}
@@ -134,8 +136,7 @@
     #home section.hm-blk{padding:60px 0}
   }
   html.home-on,html.home-on body{overflow:hidden!important}
-  @media (max-width:760px){#home .hm-hero{min-height:86vh!important;align-items:flex-end!important}#home .hm-photo{width:100%;object-position:54% 30%}#home .hm-hero .hm-wrap{padding:0 24px 40px}
-    #home .hm-hero::after{background:linear-gradient(transparent 25%,rgba(11,11,13,.6) 52%,#0b0b0d 86%)}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
+  @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1000/1194}#home .hm-hero .hm-wrap{margin-top:-28px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -153,7 +154,7 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <img class="hm-photo" src="img/home/band-stage.webp?v=1" alt="Motel Smile live at The Warehouse: Jordan, Jacob and Pat">
+    <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=2"><img src="img/home/band-stage.webp?v=2" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
