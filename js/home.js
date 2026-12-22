@@ -159,7 +159,6 @@
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel Smile</h1>
-      <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
       <div class="hm-btns"><button class="hm-btn" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-ghost" data-to="list">Get on the list</button></div>
     </div>
   </header>
