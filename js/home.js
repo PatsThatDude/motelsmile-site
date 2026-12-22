@@ -112,6 +112,15 @@
   #home footer a:hover{color:#fff}
   #home .hm-stairs{all:unset;cursor:pointer;color:#ececef;font-weight:600}
   #home .hm-stairs:hover{text-decoration:underline}
+
+  /* photo hero (Pat, 2026-12-22): one real band photo, full width, plain type */
+  #home .hm-hero{min-height:min(860px,94vh);align-items:flex-end}
+  #home .hm-photo{position:absolute;top:0;right:0;width:116%;height:100%;object-fit:cover;object-position:50% 40%;pointer-events:none}
+  #home .hm-hero::after{background:linear-gradient(90deg,rgba(5,5,7,.85) 0%,rgba(5,5,7,.45) 38%,transparent 62%),linear-gradient(transparent 45%,rgba(11,11,13,.75) 80%,#0b0b0d 100%)}
+  #home .hm-hero .hm-wrap{padding-bottom:72px}
+  #home .hm-hero h1{font-size:clamp(52px,7vw,104px)}
+  #home .hm-hero .hm-eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.22em;color:#d0d0d8;opacity:1}
+  #home .hm-hero .hm-lede{font:400 18px Inter,sans-serif;color:#dadae0;letter-spacing:0}
   @media (max-width:760px){
     #home nav ul{display:none}
     #home nav .hm-roofbtn{margin-left:auto}
@@ -124,7 +133,10 @@
     #home .hm-show .hm-t{grid-column:1/-1}
     #home section.hm-blk{padding:60px 0}
   }
-  html.home-on,html.home-on body{overflow:hidden!important}`;
+  html.home-on,html.home-on body{overflow:hidden!important}
+  @media (max-width:760px){#home .hm-hero{min-height:86vh!important;align-items:flex-end!important}#home .hm-photo{width:100%;object-position:54% 30%}#home .hm-hero .hm-wrap{padding:0 24px 40px}
+    #home .hm-hero::after{background:linear-gradient(transparent 25%,rgba(11,11,13,.6) 52%,#0b0b0d 86%)}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
+`;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   const fmt = d => { const t = new Date(d + "T12:00:00"); return { m: t.toLocaleString("en-US", { month: "short" }), d: t.getDate(), w: t.toLocaleString("en-US", { weekday: "short" }) }; };
@@ -141,13 +153,13 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <video class="hm-vid" src="video/live-bw.mp4?v=1" poster="img/home/live-poster.jpg?v=1" autoplay muted loop playsinline preload="auto" aria-hidden="true"></video><div class="hm-grain" aria-hidden="true"></div>
+    <img class="hm-photo" src="img/home/band-stage.webp?v=1" alt="Motel Smile live at The Warehouse: Jordan, Jacob and Pat">
     <div class="hm-wrap">
-      <img class="hm-band" src="img/home/band-live.webp?v=1" alt="Motel Smile live at The Warehouse: Pat, Jacob and Jordan">
+      
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
-      <h1 class="hm-neon">Motel Smile</h1>
+      <h1>Motel Smile</h1>
       <p class="hm-lede">${esc(band.bio || "Three-piece rock band out of New York.")}</p>
-      <div class="hm-btns"><button class="hm-btn hm-pill" style="--c:#3ce6ff" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-pill" style="--c:#ffb23d" data-to="list">Get on the list</button></div>
+      <div class="hm-btns"><button class="hm-btn" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-ghost" data-to="list">Get on the list</button></div>
     </div>
   </header>
   <section class="hm-blk" id="h-music"><div class="hm-wrap">
