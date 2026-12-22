@@ -154,7 +154,7 @@
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=2"><img src="img/home/band-stage.webp?v=2" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
+    <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=3"><img src="img/home/band-stage.webp?v=3" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
