@@ -182,7 +182,6 @@
   </div></section>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
     <h2>The band</h2>
-    <p>${esc(band.bio || "")} ${esc(band.tagline || "")}</p>
     <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=1" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
   <section class="hm-blk hm-nl" id="h-list"><div class="hm-wrap">
