@@ -291,7 +291,7 @@
   </div></section>
   <section class="hm-blk hm-roof" id="h-roof"><div class="hm-wrap">
     <div class="hm-rf">
-      <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" width="1600" height="770" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
+      <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" width="1600" height="770" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"></div>
       <div class="hm-rtxt">
         <h3>The world of Motel Smile is coming to life.</h3>
         <p>Every song we write has a story. Up on the roof, that world opens up: a night above the city with the band and the characters from our songs and videos, packed with interactive games, stories, easter eggs, music videos, sneak peeks and more.</p>
