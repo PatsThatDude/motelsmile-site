@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /roof
+Disallow: /games/
+Disallow: /soundtest
+Disallow: /wall-admin
