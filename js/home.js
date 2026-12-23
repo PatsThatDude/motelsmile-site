@@ -157,22 +157,9 @@
   #home .hm-np.open .hm-xbtn{transform:rotate(180deg)}
   #home .hm-np .hm-xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
   #home .hm-np.open .hm-xp{grid-template-rows:1fr}
-  #home .hm-np .hm-xpin{overflow:hidden;min-height:0;display:grid;grid-template-columns:200px 1fr;gap:24px;padding:0 16px;opacity:0;transition:opacity .3s,padding .4s}
+  #home .hm-np .hm-xpin{overflow:hidden;min-height:0;display:grid;grid-template-columns:250px 1fr;gap:30px;padding:0 16px;opacity:0;transition:opacity .3s,padding .4s}
   #home .hm-np.open .hm-xpin{padding:18px 16px 18px;border-top:1px solid #26262d;opacity:1}
-  #home .hm-np .hm-art{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2a1220,#111114 70%) ;position:relative;border:1px solid #2a2a31;box-shadow:0 14px 34px rgba(0,0,0,.55)}
-  #home .hm-np .hm-art::after{content:"";position:absolute;inset:16%;background:url(img/smile-logo-256.webp) 50%/contain no-repeat}
-  #home .hm-np .hm-rinfo{margin-top:12px;display:flex;flex-direction:column;gap:2px}
-  #home .hm-np .hm-rinfo b{font:800 20px/1.15 "Inter Tight",Inter,sans-serif;color:#fff}
-  #home .hm-np .hm-rinfo span{font-size:13px;color:#9a9aa5}
-  #home .hm-np .hm-tracks{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;max-height:300px;overflow:auto}
-  #home .hm-np .hm-tracks li{break-inside:avoid;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #1c1c22;font-size:14px}
-  #home .hm-np .hm-tn{font-size:12px;color:#5e5e69;font-variant-numeric:tabular-nums}
-  #home .hm-np .hm-tracks b{font-weight:500;color:#8d8d98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #home .hm-np .hm-tl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4d4d57}
-  #home .hm-np .hm-tracks li.on b{color:#fff;font-weight:600}
-  #home .hm-np .hm-tracks li.on .hm-tn{color:var(--c)}
-  #home .hm-np .hm-tracks li.on .hm-tl{color:#9a9aa5;letter-spacing:0}
-  @media (max-width:760px){#home .hm-np .hm-xpin{grid-template-columns:1fr}#home .hm-np .hm-rec{display:flex;gap:14px;align-items:center}#home .hm-np .hm-art{width:84px;flex:none}#home .hm-np .hm-rinfo{margin:0}#home .hm-np .hm-tracks{columns:1;max-height:50vh}}
+  
   #home .hm-socrow{align-items:center}
   #home .hm-join{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%;margin-top:6px}
   #home .hm-join span{font-size:13px;color:#c9c9d1}
@@ -194,6 +181,40 @@
   #home .hm-fol .hm-join form{max-width:none}
   #home .hm-fol .hm-join input[type=email]{min-width:0}
   @media (max-width:760px){#home .hm-fol{width:auto}}
+  #home .hm-np .hm-side{display:flex;flex-direction:column;gap:18px;min-width:0}
+  #home .hm-np .hm-main{all:unset;cursor:pointer;display:grid;grid-template-columns:22px 1fr auto;align-items:center;gap:12px;padding:14px 16px;border-radius:10px;background:rgba(255,61,127,.08);border:1px solid rgba(255,61,127,.3)}
+  #home .hm-np .hm-main:hover{background:rgba(255,61,127,.14)}
+  #home .hm-np .hm-main b{font:700 18px Inter,sans-serif;color:#fff}
+  #home .hm-np .hm-main .hm-tl{font-size:13px;color:#9a9aa5;font-variant-numeric:tabular-nums}
+  #home .hm-np .hm-eq{display:flex;align-items:flex-end;gap:3px;height:16px}
+  #home .hm-np .hm-eq i{width:4px;height:30%;background:var(--c);border-radius:1px}
+  #home .hm-np.playing .hm-eq i{animation:hmeq .9s ease-in-out infinite}
+  #home .hm-np.playing .hm-eq i:nth-child(2){animation-delay:-.3s}#home .hm-np.playing .hm-eq i:nth-child(3){animation-delay:-.6s}
+  @keyframes hmeq{0%,100%{height:25%}50%{height:100%}}
+  #home .hm-np .hm-xpin{align-items:center}
+  #home .hm-deck{position:relative;width:260px;height:170px}
+  #home .hm-sleeve{position:absolute;left:0;top:0;width:170px;height:170px;border-radius:6px;background:#141417 url(img/smile-logo-256.webp) 50%/70% no-repeat;border:1px solid #2a2a31;box-shadow:6px 10px 30px rgba(0,0,0,.65);z-index:2}
+  #home .hm-vinyl{position:absolute;left:0;top:5px;width:160px;height:160px;transition:left .8s cubic-bezier(.2,.8,.2,1) .15s;z-index:1;touch-action:none;cursor:grab}
+  #home .hm-np.open .hm-vinyl{left:96px}
+  #home .hm-vinyl:active{cursor:grabbing}
+  #home .hm-vspin{width:100%;height:100%;border-radius:50%;background:repeating-radial-gradient(circle,#0b0b0d 0 2px,#16161a 2px 3px);box-shadow:0 0 0 1px #000,inset 0 0 0 6px #0b0b0d,0 10px 30px rgba(0,0,0,.6);position:relative}
+  #home .hm-vspin::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 30deg,transparent 0 40deg,rgba(255,255,255,.09) 55deg,transparent 70deg 210deg,rgba(255,255,255,.06) 225deg,transparent 240deg)}
+  #home .hm-label{position:absolute;inset:33%;border-radius:50%;background:#ff3d7f url(img/smile-logo-96.webp) 50%/78% no-repeat;box-shadow:0 0 0 2px #0b0b0d}
+  #home .hm-label::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#0b0b0d}
+  #home .hm-wave{position:relative;height:64px;cursor:pointer;touch-action:none}
+  #home .hm-wave canvas{width:100%;height:100%;display:block}
+  #home .hm-crate small{display:flex;justify-content:space-between;font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#7a7a85;margin-bottom:10px}
+  #home .hm-crate small em{font-style:normal;letter-spacing:.08em;text-transform:none;color:#5e5e69}
+  #home .hm-crow{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 4px 14px;scrollbar-width:none}
+  #home .hm-crow::-webkit-scrollbar{display:none}
+  #home .hm-slv{scroll-snap-align:start;flex:none;width:112px;height:112px;margin-right:8px;border-radius:5px;padding:10px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:flex-end;position:relative;transform:rotate(var(--r));transition:transform .25s,margin .25s;background:linear-gradient(150deg,hsl(var(--h) 45% 22%),#0e0e12 75%);border:1px solid rgba(255,255,255,.08);box-shadow:-6px 6px 18px rgba(0,0,0,.6)}
+  #home .hm-slv:hover,#home .hm-slv:focus{transform:translateY(-10px) rotate(0);margin-right:4px;z-index:3}
+  #home .hm-slv b{font:700 13px/1.15 Inter,sans-serif;color:#fff}
+  #home .hm-slv span{position:absolute;top:8px;right:8px;transform:rotate(8deg);font:700 8px Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#0b0b0d;background:#ffb23d;padding:3px 6px;border-radius:2px}
+  #home .hm-np{--pulse:0}
+  #home .hm-np.playing{box-shadow:0 0 calc(14px + var(--pulse) * 40px) color-mix(in srgb,var(--c) calc(35% + var(--pulse) * 50%),transparent);border-color:color-mix(in srgb,var(--c) calc(70% + var(--pulse) * 30%),#fff)}
+  #home .hm-photo img{filter:brightness(calc(1 + var(--pulse,0) * .18)) saturate(calc(1 + var(--pulse,0) * .25))}
+  @media (max-width:760px){#home .hm-deck{width:250px;height:160px;margin:0 auto}#home .hm-sleeve{width:160px;height:160px}#home .hm-vinyl{width:150px;height:150px;top:5px}#home .hm-np.open .hm-vinyl{left:96px}#home .hm-np .hm-main .hm-tl{display:none}#home .hm-np .hm-xpin{grid-template-columns:1fr}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -224,14 +245,15 @@
             <button class="hm-xbtn" aria-expanded="false" aria-label="Open player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
           </div>
           <div class="hm-xp"><div class="hm-xpin">
-            <div class="hm-rec">
-              <div class="hm-art" aria-hidden="true"></div>
-              <div class="hm-rinfo"><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span>Motel Smile</span><span>${esc(feat.status || "Out now")} · Single${feat.length ? " · " + esc(feat.length) : ""}</span></div>
+            <div class="hm-deck">
+              <div class="hm-vinyl" aria-hidden="true"><div class="hm-vspin"><div class="hm-label"></div></div></div>
+              <div class="hm-sleeve" aria-hidden="true"></div>
             </div>
-            <ol class="hm-tracks">
-              <li class="on"><span class="hm-tn">01</span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">${esc(feat.length || "")}</span></li>
-              ${records.filter(r => r.soon).map((r, i) => `<li><span class="hm-tn">${String(i + 2).padStart(2, "0")}</span><b>${esc(r.title)}</b><span class="hm-tl">Soon</span></li>`).join("")}
-            </ol>
+            <div class="hm-side">
+              <button class="hm-main" aria-label="Play ${esc(feat.title || "Don't Mind It")}"><span class="hm-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">Single · ${esc(feat.status || "Out now")} · ${esc(feat.length || "")}</span></button>
+              <div class="hm-wave" role="slider" aria-label="Seek" tabindex="0"><canvas></canvas></div>
+              ${(() => { const soon = records.filter(r => r.soon); if (!soon.length) return ""; return `<div class="hm-crate"><small>Coming soon <em>${soon.length} songs · swipe</em></small><div class="hm-crow">${soon.map((r, i) => `<div class="hm-slv" style="--r:${((i * 37) % 7) - 3}deg;--h:${(i * 47) % 360}"><b>${esc(r.title)}</b><span>Coming soon</span></div>`).join("")}</div></div>`; })()}
+            </div>
           </div></div>
         </div>
         <div class="hm-card hm-fol" style="--c:#3ca8ff">
@@ -271,6 +293,9 @@
   if (au) {
     const mmss = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
     pps.forEach(pp => pp.addEventListener("click", () => au.paused ? au.play() : au.pause()));
+    const mainB = el.querySelector(".hm-main"); mainB && mainB.addEventListener("click", () => au.paused ? au.play() : au.pause());
+    au.addEventListener("play", () => el.querySelector(".hm-np").classList.add("playing"));
+    au.addEventListener("pause", () => el.querySelector(".hm-np").classList.remove("playing"));
     au.addEventListener("play", () => pps.forEach(pp => { pp.innerHTML = pause; pp.setAttribute("aria-label", "Pause"); }));
     au.addEventListener("pause", () => pps.forEach(pp => { pp.innerHTML = play; pp.setAttribute("aria-label", "Play"); }));
     au.addEventListener("timeupdate", () => { bars.forEach(bar => bar.firstChild.style.width = (au.currentTime / au.duration * 100 || 0) + "%"); tms.forEach(tm => tm.textContent = mmss(au.currentTime) + " / " + mmss(au.duration)); });
@@ -284,6 +309,37 @@
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
   const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
+
+  // open player: waveform, record, pulse
+  if (au) {
+    const np2 = el.querySelector(".hm-np"), wave = el.querySelector(".hm-wave"), cv = wave.querySelector("canvas"), g = cv.getContext("2d");
+    let peaks = []; fetch("img/home/dmi-peaks.json").then(r => r.json()).then(p => { peaks = p; draw(); }).catch(() => {});
+    function draw() {
+      const w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+      const dpr = devicePixelRatio || 1; if (cv.width !== w * dpr) { cv.width = w * dpr; cv.height = h * dpr; }
+      g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, w, h);
+      const n = peaks.length || 1, bw = w / n, prog = au.duration ? au.currentTime / au.duration : 0;
+      for (let i = 0; i < n; i++) { const v = Math.max(.06, peaks[i] || 0), bh = v * h * .92, x = i * bw; g.fillStyle = i / n < prog ? "#ff3d7f" : "#3a3a44"; g.fillRect(x + bw * .18, (h - bh) / 2, Math.max(1, bw * .64), bh); }
+      if (prog) { g.fillStyle = "#fff"; g.fillRect(prog * w - 1, 0, 2, h); }
+    }
+    au.addEventListener("timeupdate", draw); addEventListener("resize", draw);
+    new MutationObserver(() => setTimeout(draw, 420)).observe(np2, { attributes: true, attributeFilter: ["class"] });
+    const seekTo = e => { if (!au.duration) return; const r = wave.getBoundingClientRect(); au.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * au.duration; draw(); };
+    let wd = false; wave.addEventListener("pointerdown", e => { wd = true; wave.setPointerCapture(e.pointerId); if (au.paused) au.play(); seekTo(e); });
+    wave.addEventListener("pointermove", e => wd && seekTo(e)); wave.addEventListener("pointerup", () => wd = false);
+    // record: spins at 33 rpm while playing, drag to scratch
+    const vin = el.querySelector(".hm-vinyl"), spin = el.querySelector(".hm-vspin"); let ang = 0, last = 0, drag = null;
+    (function tick(t) { const dt = last ? (t - last) / 1000 : 0; last = t; if (!au.paused && !drag) ang += dt * 200; spin.style.transform = `rotate(${ang}deg)`; requestAnimationFrame(tick); })(0);
+    const angOf = e => { const r = vin.getBoundingClientRect(); return Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180 / Math.PI; };
+    vin.addEventListener("pointerdown", e => { drag = { a: angOf(e), playing: !au.paused }; vin.setPointerCapture(e.pointerId); });
+    vin.addEventListener("pointermove", e => { if (!drag) return; let a = angOf(e), d = a - drag.a; if (d > 180) d -= 360; if (d < -180) d += 360; drag.a = a; ang += d; if (au.duration) au.currentTime = Math.max(0, Math.min(au.duration, au.currentTime + d / 200)); draw(); });
+    vin.addEventListener("pointerup", () => { drag = null; });
+    // pulse with the music
+    let ctx, an, buf;
+    au.addEventListener("play", () => {
+      try { if (!ctx) { ctx = new (window.AudioContext || window.webkitAudioContext)(); const src = ctx.createMediaElementSource(au); an = ctx.createAnalyser(); an.fftSize = 256; src.connect(an); an.connect(ctx.destination); buf = new Uint8Array(an.frequencyBinCount); (function beat() { if (!au.paused) { an.getByteFrequencyData(buf); let b = 0; for (let i = 1; i < 10; i++) b += buf[i]; const v = Math.max(0, (b / 9 - 120) / 135); el.style.setProperty("--pulse", v.toFixed(3)); np2.style.setProperty("--pulse", v.toFixed(3)); } else { el.style.setProperty("--pulse", 0); np2.style.setProperty("--pulse", 0); } requestAnimationFrame(beat); })(); } ctx.resume && ctx.resume(); } catch (err) {}
+    });
+  }
 
   // mailing list (same endpoint as the roof)
   const form = el.querySelector("form"), msg = el.querySelector(".hm-msg");
