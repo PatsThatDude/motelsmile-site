@@ -229,13 +229,13 @@
   @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-rimg img{height:auto}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
   #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   @media (max-width:760px){
-    #home .hm-mem{transition:grid-template-columns .55s cubic-bezier(.2,.8,.2,1),gap .55s}
+    #home .hm-mem{transition:grid-template-columns 1.1s cubic-bezier(.65,0,.35,1),gap 1.1s}
     #home .hm-mem figure{min-width:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s}
     #home .hm-mem img{height:530px;object-position:50% 45%;transition:height .55s cubic-bezier(.2,.8,.2,1)}
     #home .hm-mem.f0{grid-template-columns:4fr 1fr 1fr}#home .hm-mem.f1{grid-template-columns:1fr 4fr 1fr}#home .hm-mem.f2{grid-template-columns:1fr 1fr 4fr}
     #home .hm-mem figure.on figcaption{display:flex;gap:10px;align-items:baseline}
     #home .hm-mem figcaption{white-space:nowrap;overflow:hidden;text-overflow:clip}
-    #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+    #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height 1.1s cubic-bezier(.65,0,.35,1),transform 1.1s cubic-bezier(.65,0,.35,1)}
     #home .hm-mem figure.on img{transform:none}
   }
 `;
@@ -352,7 +352,17 @@
     const i = [...mem.children].indexOf(f), on = f.classList.contains("on");
     mem.classList.remove("f0", "f1", "f2"); [...mem.children].forEach(c => c.classList.remove("on"));
     if (!on) { mem.classList.add("f" + i); f.classList.add("on"); }
+    userAt = Date.now();
   });
+  // phone: every 5 s the strips glide to the next of us on their own, like someone tapping through
+  let userAt = 0, step = 0, inView = false;
+  const setFocus = i => { mem.classList.remove("f0", "f1", "f2"); [...mem.children].forEach((c, k) => c.classList.toggle("on", k === i)); if (i >= 0) mem.classList.add("f" + i); };
+  mem && new IntersectionObserver(([en]) => { inView = en.isIntersecting; }, { root: el, threshold: 0.4 }).observe(mem);
+  mem && setInterval(() => {
+    if (!matchMedia("(max-width:760px)").matches || !inView || document.hidden || Date.now() - userAt < 12000) return;
+    step = (step + 1) % 4;                    // Pat → Jordan → Jacob → all three
+    setFocus(step === 3 ? -1 : step);
+  }, 5000);
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
   const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
