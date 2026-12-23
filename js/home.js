@@ -303,7 +303,6 @@
           <li><b>Sneak peeks</b><span>New songs before they're out.</span></li>
           <li><b>The Smile Lounge</b><span>Spin our records on the turntable.</span></li>
         </ul>
-        <p class="hm-rnote">Follow us to hear the day it opens.</p>
       </div>
     </div>
   </div></section>
