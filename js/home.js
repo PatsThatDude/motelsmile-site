@@ -187,7 +187,7 @@
   el.innerHTML = `
   <nav aria-label="Main"><div class="hm-wrap">
     <a class="hm-brand" href="#top" data-to="top"><img src="img/smile-logo-96.webp" alt="">Motel Smile</a>
-    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#shows" data-to="shows">Shows</a></li><li><a href="#about" data-to="about">About</a></li><li><a href="#list" data-to="list">Mailing list</a></li></ul>
+    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">About</a></li><li><a href="#list" data-to="list">Mailing list</a></li></ul>
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
@@ -219,11 +219,6 @@
       <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}</div>
     </div>
   </header>
-  <section class="hm-blk" id="h-shows"><div class="hm-wrap">
-    <h2>Shows</h2>
-    ${shows.length ? shows.map(s => { const d = fmt(s.date); return `<div class="hm-show"><div class="hm-d"><small>${d.w}</small>${d.m} ${d.d}</div><div class="hm-v"><b>${esc(s.venue)}</b><span>${esc(s.city || "")}${s.time ? " · " + esc(s.time) : ""}</span></div><div class="hm-t">${s.tickets ? `<a class="hm-btn hm-ghost" href="${esc(s.tickets)}" target="_blank" rel="noopener">Tickets</a>` : ""}</div></div>`; }).join("")
-      : `<p class="hm-empty">No shows on the calendar right now. The list hears about new dates first.</p>`}
-  </div></section>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
     <h2>The band</h2>
     <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=1" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
