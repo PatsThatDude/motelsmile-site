@@ -308,7 +308,6 @@
           <li><b>The Smile Lounge</b><span>Spin our records on the turntable.</span></li>
         </ul>
         <p class="hm-rnote">Follow us to hear the day it opens.</p>
-        <div class="hm-rsoc">${(C.socials || []).filter(x => x.url).map(x => `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>`).join("")}</div>
       </div>
     </div>
   </div></section>
