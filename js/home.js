@@ -96,7 +96,7 @@
   #home .hm-about p{font-size:20px;line-height:1.5;margin:0 0 36px;color:#dcdce2;max-width:48ch}
   #home .hm-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   #home .hm-mem figure{margin:0}
-  #home .hm-mem img{width:100%;height:auto;aspect-ratio:720/765;object-fit:cover;display:block;border-radius:4px;background:#000}
+  #home .hm-mem img{width:100%;aspect-ratio:720/765;object-fit:cover;display:block;border-radius:4px;background:#000}
   #home .hm-mem figcaption{display:flex;justify-content:flex-start;gap:10px;align-items:baseline;padding:12px 2px 0}
   #home .hm-mem figcaption b{font:800 20px "Inter Tight",Inter,sans-serif}
   #home .hm-mem figcaption span{color:#9a9aa5;font-size:14px}
@@ -217,7 +217,7 @@
   @media (max-width:760px){#home .hm-deck{width:250px;height:160px;margin:0 auto}#home .hm-sleeve{width:160px;height:160px}#home .hm-vinyl{width:150px;height:150px;top:5px}#home .hm-np.open .hm-vinyl{left:96px}#home .hm-np .hm-main .hm-tl{display:none}#home .hm-np .hm-xpin{grid-template-columns:1fr}}
   #home .hm-rf{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
   #home .hm-rimg{position:relative;border-radius:12px;overflow:hidden;border:1px solid #26262d;box-shadow:0 20px 50px rgba(0,0,0,.5)}
-  #home .hm-rimg img{display:block;width:100%;height:auto;aspect-ratio:1600/770;object-fit:cover;filter:saturate(.9) brightness(.85)}
+  #home .hm-rimg img{display:block;width:100%;aspect-ratio:1600/770;object-fit:cover;filter:saturate(.9) brightness(.85)}
   #home .hm-rimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(11,11,13,.55))}
   #home .hm-sticker{position:absolute;z-index:2;top:18px;right:18px;transform:rotate(6deg);font:800 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0b0b0d;background:#ffb23d;padding:8px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
   #home .hm-rtxt h3{margin:0 0 10px;font:800 clamp(26px,3vw,36px)/1.1 "Inter Tight",Inter,sans-serif;color:#fff}
@@ -227,7 +227,7 @@
   #home .hm-rtxt li:nth-child(6n+2){border-color:#5dff9e}#home .hm-rtxt li:nth-child(6n+3){border-color:#3ca8ff}#home .hm-rtxt li:nth-child(6n+4){border-color:#ffb23d}#home .hm-rtxt li:nth-child(6n+5){border-color:#b26bff}#home .hm-rtxt li:nth-child(6n){border-color:#3ce6ff}
   #home .hm-rtxt li b{font-weight:600;color:#fff}#home .hm-rtxt li span{font-size:14px;color:#9a9aa5}
   #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
-  @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-rtxt ul{grid-template-columns:1fr;gap:14px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
+  @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
   #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
