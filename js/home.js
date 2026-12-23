@@ -137,7 +137,7 @@
   }
   html.home-on,html.home-on body{overflow:hidden!important}
   @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1000/1194}#home .hm-hero .hm-wrap{margin-top:-28px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
-  #home .hm-hbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:22px}
+  #home .hm-hbar{display:flex;gap:12px;margin-top:22px}
   #home .hm-card{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:rgba(14,14,18,.75);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);min-width:0}
   #home button.hm-card{cursor:pointer;min-width:200px}
   #home .hm-card .hm-cl{display:flex;flex-direction:column;min-width:0}
@@ -207,11 +207,6 @@
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel Smile</h1>
       <div class="hm-hbar">
-        <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
-          <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>
-          ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
-          <button class="hm-xbtn" data-open-player aria-label="Open player">${upArrow}</button>
-        </div>
         <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
       </div>
       <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}</div>
@@ -236,7 +231,8 @@
     <div class="hm-soc">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>`).join("")}${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ""}</div>
     <button class="hm-stairs" data-roof>Take the stairs to the roof ↗</button>
   </div></footer>
-  <div class="hm-mini" style="--c:#ff3d7f" aria-hidden="true">
+  <div class="hm-mini on" id="h-music" style="--c:#ff3d7f">
+    <audio preload="none" src="${esc(featRec.audio)}"></audio>
     <div class="hm-mbar"><i></i></div>
     <div class="hm-mx"><div><div class="hm-mxin">
       <div class="hm-sbar hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div>
@@ -280,17 +276,12 @@
     bars.forEach(bar => bar.addEventListener("click", e => { if (!au.duration) return; const r = bar.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; }));
   }
 
-  const mini = el.querySelector(".hm-mini"), np = el.querySelector(".hm-np"), mx = mini.querySelector("[data-toggle-player]");
-  let heroGone = false;
-  const sync = () => { const on = heroGone || mini.classList.contains("open"); mini.classList.toggle("on", on); mini.setAttribute("aria-hidden", !on); };
-  const setP = o => { mini.classList.toggle("open", o); mx.setAttribute("aria-expanded", o); mx.setAttribute("aria-label", o ? "Close player" : "Open player"); sync(); };
+  const mini = el.querySelector(".hm-mini"), mx = mini.querySelector("[data-toggle-player]");
+  const setP = o => { mini.classList.toggle("open", o); mx.setAttribute("aria-expanded", o); mx.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   const openP = () => setP(true);
   mx.addEventListener("click", () => setP(!mini.classList.contains("open")));
   el.querySelectorAll("[data-open-player]").forEach(b => b.addEventListener("click", openP));
-  np.addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) openP(); });
   addEventListener("keydown", e => { if (e.key === "Escape") setP(false); });
-  const chk = () => { const g = np.getBoundingClientRect().bottom < 64; if (g !== heroGone) { heroGone = g; sync(); } };
-  el.addEventListener("scroll", chk, { passive: true }); addEventListener("resize", chk); chk();
   const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
   fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
 
@@ -309,11 +300,7 @@
   function toRoof() {
     if (au && !au.paused) au.pause();
     el.classList.add("hm-bye");
-    root.classList.remove("home-on");
-    window.MSHomeOpen = false;
-    dispatchEvent(new Event("ms-home-close"));
-    root.classList.add("home-done");
-    setTimeout(() => { el.hidden = true; }, 750);
+    setTimeout(() => { location.href = "/roof"; }, 450);
   }
   el.querySelectorAll("[data-roof]").forEach(b => b.addEventListener("click", toRoof));
   window.MSHome = { toRoof };
