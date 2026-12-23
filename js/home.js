@@ -96,7 +96,7 @@
   #home .hm-about p{font-size:20px;line-height:1.5;margin:0 0 36px;color:#dcdce2;max-width:48ch}
   #home .hm-mem{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
   #home .hm-mem figure{margin:0}
-  #home .hm-mem img{width:100%;aspect-ratio:720/765;object-fit:cover;display:block;border-radius:4px;background:#000}
+  #home .hm-mem img{width:100%;height:auto;aspect-ratio:720/765;object-fit:cover;display:block;border-radius:4px;background:#000}
   #home .hm-mem figcaption{display:flex;justify-content:flex-start;gap:10px;align-items:baseline;padding:12px 2px 0}
   #home .hm-mem figcaption b{font:800 20px "Inter Tight",Inter,sans-serif}
   #home .hm-mem figcaption span{color:#9a9aa5;font-size:14px}
