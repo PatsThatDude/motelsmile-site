@@ -290,7 +290,6 @@
     <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=20" width="720" height="765" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
   <section class="hm-blk hm-roof" id="h-roof"><div class="hm-wrap">
-    <h2>The Roof</h2>
     <div class="hm-rf">
       <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" width="1600" height="770" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
       <div class="hm-rtxt">
