@@ -309,7 +309,7 @@
   </div></section>
   <footer><div class="hm-wrap">
     <div class="hm-soc">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>`).join("")}${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ""}</div>
-    <button class="hm-stairs" data-to="roof">The Future · opening soon</button>
+    <button class="hm-stairs" data-to="roof">The future is coming soon</button>
   </div></footer>`;
   document.body.appendChild(el);
   root.classList.add("home-on");
