@@ -172,20 +172,17 @@
   #home .hm-mini{flex-direction:column;align-items:stretch;gap:0;padding:0}
   #home .hm-mrow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px}
   #home .hm-mini em{display:none;font-style:normal;font-size:12px;color:#9a9aa5}
-  #home .hm-mx{display:none;padding:14px 18px 6px}
-  #home .hm-mini.open .hm-mx{display:block;animation:hmgrow .3s ease-out}
-  @keyframes hmgrow{from{opacity:0;transform:translateY(16px)}}
-  #home .hm-mini.open .hm-mbar{display:none}
-  #home .hm-mini.open .hm-mrow{order:-1;padding:16px 16px 0}
-  #home .hm-mini.open .hm-mart{width:64px;height:64px}
-  #home .hm-mini.open .hm-mrow b{font:800 22px/1.15 "Inter Tight",Inter,sans-serif}
-  #home .hm-mini.open em{display:block}
-  #home .hm-mini.open .hm-pp{width:52px;height:52px;background:#fff;color:#0b0b0d;border-color:#fff}
+  #home .hm-mx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .35s ease}
+  #home .hm-mx>div{overflow:hidden;min-height:0}
+  #home .hm-mxin{padding:0 18px}
+  #home .hm-mini.open .hm-mx{grid-template-rows:1fr}
+  #home .hm-mini.open .hm-mxin{padding:16px 18px 6px;border-bottom:1px solid #23232a}
+  #home .hm-mini.open .hm-mbar{opacity:0}
   #home .hm-mini .hm-xbtn{transition:transform .3s}
   #home .hm-mini.open .hm-xbtn{transform:rotate(180deg)}
   #home .hm-mx .hm-sbar{height:5px}#home .hm-mx .hm-sbar i{background:var(--c)}
   #home .hm-mx .hm-tracks{max-height:min(44vh,380px);overflow:auto;margin-top:12px;padding-top:4px}
-  @media (max-width:760px){#home .hm-mini{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}#home .hm-mini.open{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}#home .hm-mx .hm-tracks{max-height:46vh}}
+  @media (max-width:760px){#home .hm-mini{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}#home .hm-mx .hm-tracks{max-height:46vh}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -241,14 +238,14 @@
   </div></footer>
   <div class="hm-mini" style="--c:#ff3d7f" aria-hidden="true">
     <div class="hm-mbar"><i></i></div>
-    <div class="hm-mx">
+    <div class="hm-mx"><div><div class="hm-mxin">
       <div class="hm-sbar hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div>
       <div class="hm-stimes"><span class="hm-tcur">0:00</span><span class="hm-tdur">${esc(feat.length || "0:00")}</span></div>
       <ol class="hm-tracks">
         <li class="on"><span class="hm-tn">01</span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">${esc(feat.length || "")}</span></li>
         ${records.filter(r => r.soon).map((r, i) => `<li class="soon"><span class="hm-tn">${String(i + 2).padStart(2, "0")}</span><b>${esc(r.title)}</b><span class="hm-tl">Coming soon</span></li>`).join("")}
       </ol>
-    </div>
+    </div></div></div>
     <div class="hm-mrow">
       <button class="hm-mopen" data-open-player aria-label="Open player"><span class="hm-mart"></span><span class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><em>Motel Smile · ${esc(feat.status || "Out now")}</em></span></button>
       <button class="hm-pp" aria-label="Play">${play}</button>
