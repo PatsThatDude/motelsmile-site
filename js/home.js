@@ -149,6 +149,25 @@
   #home .hm-socrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   #home .hm-socrow[hidden]{display:none}
   @media (max-width:760px){#home .hm-hbar{grid-template-columns:1fr}#home .hm-np .hm-time{display:none}}
+  #home .hm-np{flex-wrap:wrap;position:relative;transition:padding .3s}
+  #home .hm-np .hm-art{display:none;width:96px;height:96px;flex:none;border-radius:8px;background:#141417 url(img/smile-logo-256.webp) 50%/60% no-repeat;border:1px solid #2a2a31}
+  #home .hm-np .hm-meta{display:none;font-size:13px;color:#9a9aa5;margin-top:2px}
+  #home .hm-np .hm-xbtn{all:unset;cursor:pointer;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;border:1px solid #33333b;transition:transform .3s}
+  #home .hm-np .hm-xbtn:hover{color:#fff;border-color:var(--c)}
+  #home .hm-np .hm-xp{display:none;flex-basis:100%}
+  #home .hm-np.open{padding:20px;gap:18px 20px}
+  #home .hm-np.open .hm-art,#home .hm-np.open .hm-meta{display:block}
+  #home .hm-np.open .hm-cl b{font:800 28px/1.1 "Inter Tight",Inter,sans-serif}
+  #home .hm-np.open .hm-pp{width:54px;height:54px}
+  #home .hm-np.open .hm-xbtn{transform:rotate(180deg);position:absolute;top:14px;right:14px}
+  #home .hm-np.open .hm-xp{display:block}
+  #home .hm-np.open .hm-bar{flex:1 1 200px}
+  #home .hm-np .hm-stream{margin-top:0}
+  #home .hm-np .hm-songs{margin-top:16px;align-items:center}
+  #home .hm-np .hm-songs small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a9aa5;margin-right:4px}
+  #home .hm-hbar:has(.hm-np.open){grid-template-columns:1fr}
+  #home .hm-hbar:has(.hm-np.open) .hm-fol{justify-self:start}
+  @media (max-width:760px){#home .hm-np.open .hm-time{display:inline;flex-basis:100%;text-align:left}#home .hm-np.open .hm-art{width:72px;height:72px}#home .hm-np.open .hm-cl{flex:1;padding-right:30px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -172,25 +191,21 @@
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel Smile</h1>
       <div class="hm-hbar">
-        <div class="hm-card hm-np" style="--c:#ff3d7f"><div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span>` : ""}</div>
+        <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
+          <div class="hm-art" aria-hidden="true"></div>
+          <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-meta">${esc(feat.status || "Out now")} · Single${feat.length ? " · " + esc(feat.length) : ""}</span></div>
+          ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
+          <button class="hm-xbtn" aria-expanded="false" aria-label="Open player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
+          <div class="hm-xp">
+            <div class="hm-stream">${linkChip("spotify", "Spotify")}${linkChip("apple", "Apple Music")}${linkChip("youtube", "YouTube")}${linkChip("bandcamp", "Bandcamp")}</div>
+            ${records.filter(r => r.soon).length ? `<div class="hm-songs"><small>Coming soon</small>${records.filter(r => r.soon).map(r => `<span><b>${esc(r.title)}</b></span>`).join("")}</div>` : ""}
+          </div>
+        </div>
         <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
       </div>
       <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}</div>
     </div>
   </header>
-  <section class="hm-blk" id="h-music"><div class="hm-wrap">
-    <h2>Music</h2>
-    <div class="hm-rel">
-      <div class="hm-cover" role="img" aria-label="Motel Smile logo"></div>
-      <div>
-        <h3>${esc(feat.title || featRec.title || "Don't Mind It")}</h3>
-        <div class="hm-meta">${esc(feat.status || "Out now")} · Single${feat.length ? " · " + esc(feat.length) : ""}</div>
-        ${featRec.audio ? `<div class="hm-player"><button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span></div><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
-        <div class="hm-stream">${linkChip("spotify", "Spotify")}${linkChip("apple", "Apple Music")}${linkChip("youtube", "YouTube")}${linkChip("bandcamp", "Bandcamp")}</div>
-      </div>
-    </div>
-    ${records.filter(r => r.soon).length ? `<div class="hm-songs">${records.filter(r => r.soon).map(r => `<span><b>${esc(r.title)}</b> · coming soon</span>`).join("")}</div>` : ""}
-  </div></section>
   <section class="hm-blk" id="h-shows"><div class="hm-wrap">
     <h2>Shows</h2>
     ${shows.length ? shows.map(s => { const d = fmt(s.date); return `<div class="hm-show"><div class="hm-d"><small>${d.w}</small>${d.m} ${d.d}</div><div class="hm-v"><b>${esc(s.venue)}</b><span>${esc(s.city || "")}${s.time ? " · " + esc(s.time) : ""}</span></div><div class="hm-t">${s.tickets ? `<a class="hm-btn hm-ghost" href="${esc(s.tickets)}" target="_blank" rel="noopener">Tickets</a>` : ""}</div></div>`; }).join("")
@@ -221,6 +236,7 @@
   el.addEventListener("click", e => {
     const a = e.target.closest("[data-to]"); if (!a) return;
     e.preventDefault();
+    if (a.dataset.to === "music") { setX(true); el.scrollTo({ top: Math.max(0, el.scrollTop + np.getBoundingClientRect().top - 160), behavior: "smooth" }); return; }
     const t = a.dataset.to === "top" ? el.querySelector("#h-top") : el.querySelector("#h-" + a.dataset.to);
     t && el.scrollTo({ top: a.dataset.to === "top" ? 0 : t.offsetTop - 64, behavior: "smooth" });
   });
@@ -236,6 +252,10 @@
     bars.forEach(bar => bar.addEventListener("click", e => { if (!au.duration) return; const r = bar.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; }));
   }
 
+  const np = el.querySelector(".hm-np"), xb = el.querySelector(".hm-xbtn");
+  const setX = o => { np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
+  xb.addEventListener("click", () => setX(!np.classList.contains("open")));
+  np.addEventListener("click", e => { if (!np.classList.contains("open") && !e.target.closest("button,.hm-bar,a")) setX(true); });
   const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
   fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
 
