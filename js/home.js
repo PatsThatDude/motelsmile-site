@@ -226,7 +226,7 @@
   #home .hm-rtxt li:nth-child(6n+2){border-color:#5dff9e}#home .hm-rtxt li:nth-child(6n+3){border-color:#3ca8ff}#home .hm-rtxt li:nth-child(6n+4){border-color:#ffb23d}#home .hm-rtxt li:nth-child(6n+5){border-color:#b26bff}#home .hm-rtxt li:nth-child(6n){border-color:#3ce6ff}
   #home .hm-rtxt li b{font-weight:600;color:#fff}#home .hm-rtxt li span{font-size:14px;color:#9a9aa5}
   #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
-  @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
+  @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-rimg img{height:auto}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
   #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   @media (max-width:760px){
     #home .hm-mem{transition:grid-template-columns .55s cubic-bezier(.2,.8,.2,1),gap .55s}
