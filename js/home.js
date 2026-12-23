@@ -229,6 +229,7 @@
   #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
   @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
   #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  @media (max-width:760px){#home .hm-mem img{height:440px;object-position:50% 45%}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
