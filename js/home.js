@@ -281,7 +281,7 @@
           </div></div>
         </div>
         <div class="hm-card hm-fol" style="--c:#3ca8ff">
-          <div class="hm-row" role="button" tabindex="0" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div><span class="hm-xbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span></div>
+          <div class="hm-row" role="button" tabindex="0" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b></div><span class="hm-xbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span></div>
           <div class="hm-xp"><div class="hm-xpin"><div class="hm-socrow">${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}<div class="hm-join"><span>Get new songs first</span><form><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-label="Email address"><button class="hm-btn" type="submit">Join</button></form><p class="hm-msg" role="status"></p></div></div></div></div>
         </div>
       </div>
