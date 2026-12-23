@@ -280,12 +280,12 @@
   </header>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
     <h2>The band</h2>
-    <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=7" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
+    <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=7" width="720" height="765" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
   <section class="hm-blk hm-roof" id="h-roof"><div class="hm-wrap">
     <h2>The Roof</h2>
     <div class="hm-rf">
-      <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
+      <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" width="1600" height="770" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
       <div class="hm-rtxt">
         <h3>The world of Motel Smile is coming to life.</h3>
         <p>Every song we write has a story. Up on the roof, that world opens up: a night above the city with the band and the characters from our songs and videos, packed with interactive games, stories, easter eggs, music videos, sneak peeks and more.</p>
@@ -394,6 +394,6 @@
   }
   el.querySelectorAll("[data-roof]").forEach(b => b.addEventListener("click", toRoof));
   window.MSHome = { toRoof };
-  if (location.hash === "#roof") setTimeout(() => { const t = el.querySelector("#h-roof"); t && el.scrollTo({ top: t.offsetTop - 64 }); }, 300);
+  if (location.hash === "#roof") { const go = () => { const t = el.querySelector("#h-roof"); t && el.scrollTo({ top: t.offsetTop - 64 }); }; setTimeout(go, 300); addEventListener("load", () => setTimeout(go, 100), { once: true }); }
   }
 })();
