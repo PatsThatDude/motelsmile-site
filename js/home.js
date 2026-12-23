@@ -149,25 +149,30 @@
   #home .hm-socrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
   #home .hm-socrow[hidden]{display:none}
   @media (max-width:760px){#home .hm-hbar{grid-template-columns:1fr}#home .hm-np .hm-time{display:none}}
-  #home .hm-np{flex-wrap:wrap;position:relative;transition:padding .3s}
-  #home .hm-np .hm-art{display:none;width:96px;height:96px;flex:none;border-radius:8px;background:#141417 url(img/smile-logo-256.webp) 50%/60% no-repeat;border:1px solid #2a2a31}
-  #home .hm-np .hm-meta{display:none;font-size:13px;color:#9a9aa5;margin-top:2px}
-  #home .hm-np .hm-xbtn{all:unset;cursor:pointer;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;border:1px solid #33333b;transition:transform .3s}
+  #home .hm-hbar{align-items:start}
+  #home .hm-np{display:block;padding:0}
+  #home .hm-np .hm-row{display:flex;align-items:center;gap:14px;padding:12px 16px;cursor:pointer}
+  #home .hm-np .hm-xbtn{all:unset;cursor:pointer;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;border:1px solid #33333b;transition:transform .35s}
   #home .hm-np .hm-xbtn:hover{color:#fff;border-color:var(--c)}
-  #home .hm-np .hm-xp{display:none;flex-basis:100%}
-  #home .hm-np.open{padding:20px;gap:18px 20px}
-  #home .hm-np.open .hm-art,#home .hm-np.open .hm-meta{display:block}
-  #home .hm-np.open .hm-cl b{font:800 28px/1.1 "Inter Tight",Inter,sans-serif}
-  #home .hm-np.open .hm-pp{width:54px;height:54px}
-  #home .hm-np.open .hm-xbtn{transform:rotate(180deg);position:absolute;top:14px;right:14px}
-  #home .hm-np.open .hm-xp{display:block}
-  #home .hm-np.open .hm-bar{flex:1 1 200px}
-  #home .hm-np .hm-stream{margin-top:0}
-  #home .hm-np .hm-songs{margin-top:16px;align-items:center}
-  #home .hm-np .hm-songs small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#9a9aa5;margin-right:4px}
-  #home .hm-hbar:has(.hm-np.open){grid-template-columns:1fr}
-  #home .hm-hbar:has(.hm-np.open) .hm-fol{justify-self:start}
-  @media (max-width:760px){#home .hm-np.open .hm-time{display:inline;flex-basis:100%;text-align:left}#home .hm-np.open .hm-art{width:72px;height:72px}#home .hm-np.open .hm-cl{flex:1;padding-right:30px}}
+  #home .hm-np.open .hm-xbtn{transform:rotate(180deg)}
+  #home .hm-np .hm-xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+  #home .hm-np.open .hm-xp{grid-template-rows:1fr}
+  #home .hm-np .hm-xpin{overflow:hidden;min-height:0;display:grid;grid-template-columns:200px 1fr;gap:24px;padding:0 16px;opacity:0;transition:opacity .3s,padding .4s}
+  #home .hm-np.open .hm-xpin{padding:18px 16px 18px;border-top:1px solid #26262d;opacity:1}
+  #home .hm-np .hm-art{width:100%;aspect-ratio:1;border-radius:10px;background:radial-gradient(circle at 50% 40%,#2a1220,#111114 70%) ;position:relative;border:1px solid #2a2a31;box-shadow:0 14px 34px rgba(0,0,0,.55)}
+  #home .hm-np .hm-art::after{content:"";position:absolute;inset:16%;background:url(img/smile-logo-256.webp) 50%/contain no-repeat}
+  #home .hm-np .hm-rinfo{margin-top:12px;display:flex;flex-direction:column;gap:2px}
+  #home .hm-np .hm-rinfo b{font:800 20px/1.15 "Inter Tight",Inter,sans-serif;color:#fff}
+  #home .hm-np .hm-rinfo span{font-size:13px;color:#9a9aa5}
+  #home .hm-np .hm-tracks{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;max-height:300px;overflow:auto}
+  #home .hm-np .hm-tracks li{break-inside:avoid;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:8px;padding:9px 2px;border-bottom:1px solid #1c1c22;font-size:14px}
+  #home .hm-np .hm-tn{font-size:12px;color:#5e5e69;font-variant-numeric:tabular-nums}
+  #home .hm-np .hm-tracks b{font-weight:500;color:#8d8d98;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #home .hm-np .hm-tl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#4d4d57}
+  #home .hm-np .hm-tracks li.on b{color:#fff;font-weight:600}
+  #home .hm-np .hm-tracks li.on .hm-tn{color:var(--c)}
+  #home .hm-np .hm-tracks li.on .hm-tl{color:#9a9aa5;letter-spacing:0}
+  @media (max-width:760px){#home .hm-np .hm-xpin{grid-template-columns:1fr}#home .hm-np .hm-rec{display:flex;gap:14px;align-items:center}#home .hm-np .hm-art{width:84px;flex:none}#home .hm-np .hm-rinfo{margin:0}#home .hm-np .hm-tracks{columns:1;max-height:50vh}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -192,14 +197,21 @@
       <h1>Motel Smile</h1>
       <div class="hm-hbar">
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
-          <div class="hm-art" aria-hidden="true"></div>
-          <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-meta">${esc(feat.status || "Out now")} · Single${feat.length ? " · " + esc(feat.length) : ""}</span></div>
-          ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
-          <button class="hm-xbtn" aria-expanded="false" aria-label="Open player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
-          <div class="hm-xp">
-            <div class="hm-stream">${linkChip("spotify", "Spotify")}${linkChip("apple", "Apple Music")}${linkChip("youtube", "YouTube")}${linkChip("bandcamp", "Bandcamp")}</div>
-            ${records.filter(r => r.soon).length ? `<div class="hm-songs"><small>Coming soon</small>${records.filter(r => r.soon).map(r => `<span><b>${esc(r.title)}</b></span>`).join("")}</div>` : ""}
+          <div class="hm-row">
+            <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>
+            ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
+            <button class="hm-xbtn" aria-expanded="false" aria-label="Open player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
           </div>
+          <div class="hm-xp"><div class="hm-xpin">
+            <div class="hm-rec">
+              <div class="hm-art" aria-hidden="true"></div>
+              <div class="hm-rinfo"><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span>Motel Smile</span><span>${esc(feat.status || "Out now")} · Single${feat.length ? " · " + esc(feat.length) : ""}</span></div>
+            </div>
+            <ol class="hm-tracks">
+              <li class="on"><span class="hm-tn">01</span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">${esc(feat.length || "")}</span></li>
+              ${records.filter(r => r.soon).map((r, i) => `<li><span class="hm-tn">${String(i + 2).padStart(2, "0")}</span><b>${esc(r.title)}</b><span class="hm-tl">Soon</span></li>`).join("")}
+            </ol>
+          </div></div>
         </div>
         <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
       </div>
@@ -255,7 +267,7 @@
   const np = el.querySelector(".hm-np"), xb = el.querySelector(".hm-xbtn");
   const setX = o => { np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   xb.addEventListener("click", () => setX(!np.classList.contains("open")));
-  np.addEventListener("click", e => { if (!np.classList.contains("open") && !e.target.closest("button,.hm-bar,a")) setX(true); });
+  np.querySelector(".hm-row").addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) setX(!np.classList.contains("open")); });
   const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
   fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
 
@@ -274,11 +286,7 @@
   function toRoof() {
     if (au && !au.paused) au.pause();
     el.classList.add("hm-bye");
-    root.classList.remove("home-on");
-    window.MSHomeOpen = false;
-    dispatchEvent(new Event("ms-home-close"));
-    root.classList.add("home-done");
-    setTimeout(() => { el.hidden = true; }, 750);
+    setTimeout(() => { location.href = "/roof"; }, 450);
   }
   el.querySelectorAll("[data-roof]").forEach(b => b.addEventListener("click", toRoof));
   window.MSHome = { toRoof };
