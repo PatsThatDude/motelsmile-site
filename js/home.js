@@ -137,6 +137,18 @@
   }
   html.home-on,html.home-on body{overflow:hidden!important}
   @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1000/1194}#home .hm-hero .hm-wrap{margin-top:-28px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
+  #home .hm-hbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:22px}
+  #home .hm-card{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:rgba(14,14,18,.75);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);min-width:0}
+  #home button.hm-card{cursor:pointer;min-width:200px}
+  #home .hm-card .hm-cl{display:flex;flex-direction:column;min-width:0}
+  #home .hm-card small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
+  #home .hm-card b{font:600 17px Inter,sans-serif;color:#fff;white-space:nowrap}
+  #home .hm-card em{font-style:normal;font-size:12px;color:#9a9aa5}
+  #home .hm-np .hm-pp{width:40px;height:40px;background:transparent;color:#fff;border:2px solid var(--c)}
+  #home .hm-np .hm-bar i{background:var(--c)}
+  #home .hm-socrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  #home .hm-socrow[hidden]{display:none}
+  @media (max-width:760px){#home .hm-hbar{grid-template-columns:1fr}#home .hm-np .hm-time{display:none}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -159,7 +171,11 @@
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel Smile</h1>
-      <div class="hm-btns"><button class="hm-btn" data-to="music">${play.replace('<svg','<svg width="14" height="14"')} Listen to “${esc(feat.title || featRec.title || "Don't Mind It")}”</button><button class="hm-btn hm-ghost" data-to="list">Get on the list</button></div>
+      <div class="hm-hbar">
+        <div class="hm-card hm-np" style="--c:#ff3d7f"><div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span>` : ""}</div>
+        <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
+      </div>
+      <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}</div>
     </div>
   </header>
   <section class="hm-blk" id="h-music"><div class="hm-wrap">
@@ -210,15 +226,18 @@
   });
 
   // player
-  const au = el.querySelector("audio"), pp = el.querySelector(".hm-pp"), bar = el.querySelector(".hm-bar"), tm = el.querySelector(".hm-time");
+  const au = el.querySelector("audio"), pps = el.querySelectorAll(".hm-pp"), bars = el.querySelectorAll(".hm-bar"), tms = el.querySelectorAll(".hm-time");
   if (au) {
     const mmss = s => isFinite(s) ? Math.floor(s / 60) + ":" + String(Math.floor(s % 60)).padStart(2, "0") : "0:00";
-    pp.addEventListener("click", () => au.paused ? au.play() : au.pause());
-    au.addEventListener("play", () => { pp.innerHTML = pause; pp.setAttribute("aria-label", "Pause"); });
-    au.addEventListener("pause", () => { pp.innerHTML = play; pp.setAttribute("aria-label", "Play"); });
-    au.addEventListener("timeupdate", () => { bar.firstChild.style.width = (au.currentTime / au.duration * 100 || 0) + "%"; tm.textContent = mmss(au.currentTime) + " / " + mmss(au.duration); });
-    bar.addEventListener("click", e => { if (!au.duration) return; const r = bar.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; });
+    pps.forEach(pp => pp.addEventListener("click", () => au.paused ? au.play() : au.pause()));
+    au.addEventListener("play", () => pps.forEach(pp => { pp.innerHTML = pause; pp.setAttribute("aria-label", "Pause"); }));
+    au.addEventListener("pause", () => pps.forEach(pp => { pp.innerHTML = play; pp.setAttribute("aria-label", "Play"); }));
+    au.addEventListener("timeupdate", () => { bars.forEach(bar => bar.firstChild.style.width = (au.currentTime / au.duration * 100 || 0) + "%"); tms.forEach(tm => tm.textContent = mmss(au.currentTime) + " / " + mmss(au.duration)); });
+    bars.forEach(bar => bar.addEventListener("click", e => { if (!au.duration) return; const r = bar.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; }));
   }
+
+  const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
+  fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
 
   // mailing list (same endpoint as the roof)
   const form = el.querySelector("form"), msg = el.querySelector(".hm-msg");
