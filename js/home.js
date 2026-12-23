@@ -355,13 +355,13 @@
     userAt = Date.now();
   });
   // phone: every 5 s the strips glide to the next of us on their own, like someone tapping through
-  let userAt = 0, step = 0, inView = false;
+  let userAt = 0, step = 2, inView = false;
   const setFocus = i => { mem.classList.remove("f0", "f1", "f2"); [...mem.children].forEach((c, k) => c.classList.toggle("on", k === i)); if (i >= 0) mem.classList.add("f" + i); };
   mem && new IntersectionObserver(([en]) => { inView = en.isIntersecting; }, { root: el, threshold: 0.4 }).observe(mem);
   mem && setInterval(() => {
     if (!matchMedia("(max-width:760px)").matches || !inView || document.hidden || Date.now() - userAt < 12000) return;
-    step = (step + 1) % 4;                    // Pat → Jordan → Jacob → all three
-    setFocus(step === 3 ? -1 : step);
+    step = (step + 1) % 3;                    // Pat → Jordan → Jacob → back to Pat
+    setFocus(step);
   }, 5000);
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
   const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
