@@ -233,12 +233,9 @@
     #home .hm-mem{transition:grid-template-columns .55s cubic-bezier(.2,.8,.2,1),gap .55s}
     #home .hm-mem figure{min-width:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s}
     #home .hm-mem img{height:530px;object-position:50% 45%;transition:height .55s cubic-bezier(.2,.8,.2,1)}
-    #home .hm-mem.f0{grid-template-columns:1fr 0fr 0fr}#home .hm-mem.f1{grid-template-columns:0fr 1fr 0fr}#home .hm-mem.f2{grid-template-columns:0fr 0fr 1fr}
-    #home .hm-mem.f0,#home .hm-mem.f1,#home .hm-mem.f2{gap:0}
-    #home .hm-mem.f0 figure:not(:nth-child(1)),#home .hm-mem.f1 figure:not(:nth-child(2)),#home .hm-mem.f2 figure:not(:nth-child(3)){opacity:0}
-    #home .hm-mem figure.on img{height:calc((100vw - 48px) * 765 / 720)}
+    #home .hm-mem.f0{grid-template-columns:4fr 1fr 1fr}#home .hm-mem.f1{grid-template-columns:1fr 4fr 1fr}#home .hm-mem.f2{grid-template-columns:1fr 1fr 4fr}
     #home .hm-mem figure.on figcaption{display:flex;gap:10px;align-items:baseline}
-    #home .hm-mem figcaption{white-space:nowrap}
+    #home .hm-mem figcaption{white-space:nowrap;overflow:hidden;text-overflow:clip}
   }
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
