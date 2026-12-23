@@ -174,6 +174,13 @@
   #home .hm-np .hm-tracks li.on .hm-tn{color:var(--c)}
   #home .hm-np .hm-tracks li.on .hm-tl{color:#9a9aa5;letter-spacing:0}
   @media (max-width:760px){#home .hm-np .hm-xpin{grid-template-columns:1fr}#home .hm-np .hm-rec{display:flex;gap:14px;align-items:center}#home .hm-np .hm-art{width:84px;flex:none}#home .hm-np .hm-rinfo{margin:0}#home .hm-np .hm-tracks{columns:1;max-height:50vh}}
+  #home .hm-socrow{align-items:center}
+  #home .hm-join{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-basis:100%;margin-top:6px}
+  #home .hm-join span{font-size:13px;color:#c9c9d1}
+  #home .hm-join form{flex:1;max-width:420px;gap:8px}
+  #home .hm-join input[type=email]{padding:8px 14px;font-size:14px;min-width:180px}
+  #home .hm-join .hm-btn{padding:8px 16px;font-size:13px}
+  #home .hm-join .hm-msg{margin:0;flex-basis:100%;min-height:0}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -187,7 +194,7 @@
   el.innerHTML = `
   <nav aria-label="Main"><div class="hm-wrap">
     <a class="hm-brand" href="#top" data-to="top"><img src="img/smile-logo-96.webp" alt="">Motel Smile</a>
-    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">About</a></li><li><a href="#list" data-to="list">Mailing list</a></li></ul>
+    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">About</a></li></ul>
     <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
@@ -216,18 +223,12 @@
         </div>
         <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
       </div>
-      <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}</div>
+      <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}<div class="hm-join"><span>Get new songs first</span><form><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-label="Email address"><button class="hm-btn" type="submit">Join</button></form><p class="hm-msg" role="status"></p></div></div>
     </div>
   </header>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
     <h2>The band</h2>
     <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=1" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
-  </div></section>
-  <section class="hm-blk hm-nl" id="h-list"><div class="hm-wrap">
-    <h2>Mailing list</h2>
-    <p>${esc((C.newsletter || {}).text || "Band updates and new shows.")}</p>
-    <form><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-label="Email address"><button class="hm-btn" type="submit">Sign up</button></form>
-    <p class="hm-msg" role="status"></p>
   </div></section>
   <footer><div class="hm-wrap">
     <div class="hm-soc">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>`).join("")}${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ""}</div>
