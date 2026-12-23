@@ -136,7 +136,7 @@
     #home section.hm-blk{padding:60px 0}
   }
   html.home-on,html.home-on body{overflow:hidden!important}
-  @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1000/1194}#home .hm-hero .hm-wrap{margin-top:-28px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
+  @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1200/1350;object-position:50% 50%}#home .hm-hero .hm-wrap{margin-top:-28px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
   #home .hm-hbar{display:grid;grid-template-columns:1fr auto;gap:12px;margin-top:22px}
   #home .hm-card{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:14px;padding:12px 16px;border-radius:12px;background:rgba(14,14,18,.75);border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);min-width:0}
   #home button.hm-card{cursor:pointer;min-width:200px}
@@ -256,7 +256,7 @@
     <button class="hm-roofbtn" data-to="roof">Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
-    <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=4"><img src="img/home/band-stage.webp?v=3" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
+    <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=5"><img src="img/home/band-stage.webp?v=3" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
