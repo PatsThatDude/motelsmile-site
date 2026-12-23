@@ -124,8 +124,7 @@
   #home .hm-hero .hm-eyebrow{font:600 12px Inter,sans-serif;letter-spacing:.22em;color:#d0d0d8;opacity:1}
   #home .hm-hero .hm-lede{font:400 18px Inter,sans-serif;color:#dadae0;letter-spacing:0}
   @media (max-width:760px){
-    #home nav ul{display:none}
-    #home nav .hm-roofbtn{margin-left:auto}
+    #home nav ul{gap:13px}#home nav ul a{font-size:13px;white-space:nowrap}#home nav .hm-wrap{gap:10px;padding:0 16px}#home .hm-brand{white-space:nowrap;font-size:14px}#home .hm-brand img{width:26px;height:26px}
     #home .hm-hero{min-height:0;align-items:flex-start}#home .hm-vid{width:100%;height:62%;top:auto;bottom:0;object-position:56% 40%;-webkit-mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%);mask-image:linear-gradient(transparent,rgba(0,0,0,.6) 30%,#000 60%)}#home .hm-hero .hm-wrap{padding-top:8px}#home .hm-heads{width:100%;margin-left:-10px;justify-content:center;top:-12px}#home .hm-band{width:calc(100% + 48px);margin:-10px 0 -40px -24px}
     #home .hm-hero::after{background:linear-gradient(transparent 45%,rgba(11,11,13,.55) 70%,#0b0b0d 96%)}
     #home .hm-hero .hm-wrap{padding:4px 24px 44px}#home h1.hm-neon{font-size:clamp(58px,17vw,84px)}
@@ -252,8 +251,7 @@
   el.innerHTML = `
   <nav aria-label="Main"><div class="hm-wrap">
     <a class="hm-brand" href="#top" data-to="top"><img src="img/smile-logo-96.webp" alt="">Motel Smile</a>
-    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">About</a></li></ul>
-    <button class="hm-roofbtn" data-to="roof">Go up to the roof ↗</button>
+    <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">The Band</a></li><li><a href="#roof" data-to="roof">The Future</a></li></ul>
   </div></nav>
   <header class="hm-hero" id="h-top">
     <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=7"><img src="img/home/band-stage.webp?v=3" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
