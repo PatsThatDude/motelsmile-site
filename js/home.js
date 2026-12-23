@@ -287,7 +287,7 @@
       <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
       <div class="hm-rtxt">
         <h3>The world of Motel Smile is coming to life.</h3>
-        <p>Every song we write has a story, and the people in them. Up on the roof, that world opens up: a night above the city with the band and the characters from our songs and videos, packed with interactive games, stories, easter eggs, music videos, sneak peeks and more.</p>
+        <p>Every song we write has a story. Up on the roof, that world opens up: a night above the city with the band and the characters from our songs and videos, packed with interactive games, stories, easter eggs, music videos, sneak peeks and more.</p>
         <ul>
           <li><b>Interactive games</b><span>Step into the songs and play alongside the band and the characters from our videos.</span></li>
           <li><b>Stories</b><span>Follow the people behind each song, one night at a time.</span></li>
