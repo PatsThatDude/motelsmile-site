@@ -215,6 +215,19 @@
   #home .hm-np.playing{box-shadow:0 0 calc(14px + var(--pulse) * 40px) color-mix(in srgb,var(--c) calc(35% + var(--pulse) * 50%),transparent);border-color:color-mix(in srgb,var(--c) calc(70% + var(--pulse) * 30%),#fff)}
   #home .hm-photo img{filter:brightness(calc(1 + var(--pulse,0) * .18)) saturate(calc(1 + var(--pulse,0) * .25))}
   @media (max-width:760px){#home .hm-deck{width:250px;height:160px;margin:0 auto}#home .hm-sleeve{width:160px;height:160px}#home .hm-vinyl{width:150px;height:150px;top:5px}#home .hm-np.open .hm-vinyl{left:96px}#home .hm-np .hm-main .hm-tl{display:none}#home .hm-np .hm-xpin{grid-template-columns:1fr}}
+  #home .hm-rf{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
+  #home .hm-rimg{position:relative;border-radius:12px;overflow:hidden;border:1px solid #26262d;box-shadow:0 20px 50px rgba(0,0,0,.5)}
+  #home .hm-rimg img{display:block;width:100%;aspect-ratio:1600/770;object-fit:cover;filter:saturate(.9) brightness(.85)}
+  #home .hm-rimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(11,11,13,.55))}
+  #home .hm-sticker{position:absolute;z-index:2;top:18px;right:18px;transform:rotate(6deg);font:800 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#0b0b0d;background:#ffb23d;padding:8px 14px;border-radius:3px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  #home .hm-rtxt h3{margin:0 0 10px;font:800 clamp(26px,3vw,36px)/1.1 "Inter Tight",Inter,sans-serif;color:#fff}
+  #home .hm-rtxt>p{margin:0 0 20px;color:#c9c9d1;font-size:16px;max-width:42ch}
+  #home .hm-rtxt ul{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px 20px}
+  #home .hm-rtxt li{display:flex;flex-direction:column;padding-left:16px;border-left:2px solid #ff3d7f}
+  #home .hm-rtxt li:nth-child(6n+2){border-color:#5dff9e}#home .hm-rtxt li:nth-child(6n+3){border-color:#3ca8ff}#home .hm-rtxt li:nth-child(6n+4){border-color:#ffb23d}#home .hm-rtxt li:nth-child(6n+5){border-color:#b26bff}#home .hm-rtxt li:nth-child(6n){border-color:#3ce6ff}
+  #home .hm-rtxt li b{font-weight:600;color:#fff}#home .hm-rtxt li span{font-size:14px;color:#9a9aa5}
+  #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
+  @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -229,7 +242,7 @@
   <nav aria-label="Main"><div class="hm-wrap">
     <a class="hm-brand" href="#top" data-to="top"><img src="img/smile-logo-96.webp" alt="">Motel Smile</a>
     <ul><li><a href="#music" data-to="music">Music</a></li><li><a href="#about" data-to="about">About</a></li></ul>
-    <button class="hm-roofbtn" data-roof>Go up to the roof ↗</button>
+    <button class="hm-roofbtn" data-to="roof">Go up to the roof ↗</button>
   </div></nav>
   <header class="hm-hero" id="h-top">
     <picture class="hm-photo"><source media="(max-width:760px)" srcset="img/home/band-stage-tall.webp?v=3"><img src="img/home/band-stage.webp?v=3" alt="Motel Smile live: Jordan, Jacob and Pat"></picture>
@@ -268,9 +281,28 @@
     <h2>The band</h2>
     <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=1" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
+  <section class="hm-blk hm-roof" id="h-roof"><div class="hm-wrap">
+    <h2>The Roof</h2>
+    <div class="hm-rf">
+      <div class="hm-rimg"><img src="img/home/roof-preview.webp?v=1" alt="The Motel Smile rooftop: the band on a wet New York rooftop at night" loading="lazy"><span class="hm-sticker">Opening soon</span></div>
+      <div class="hm-rtxt">
+        <h3>Our rooftop is almost ready.</h3>
+        <p>A night above the city with the band, packed with interactive games, stories, easter eggs, music videos, sneak peeks and more.</p>
+        <ul>
+          <li><b>Interactive games</b><span>Play as the band and the girls.</span></li>
+          <li><b>Stories</b><span>The people around Motel Smile.</span></li>
+          <li><b>Easter eggs</b><span>Hidden all over the roof.</span></li>
+          <li><b>Music videos</b><span>Watch them first, up top.</span></li>
+          <li><b>Sneak peeks</b><span>New songs before they're out.</span></li>
+          <li><b>The Smile Lounge</b><span>Spin our records on the turntable.</span></li>
+        </ul>
+        <p class="hm-rnote">Follow us to hear the day it opens.</p>
+      </div>
+    </div>
+  </div></section>
   <footer><div class="hm-wrap">
     <div class="hm-soc">${socials.map(s => `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.platform)}</a>`).join("")}${email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : ""}</div>
-    <button class="hm-stairs" data-roof>Take the stairs to the roof ↗</button>
+    <button class="hm-stairs" data-to="roof">The roof · opening soon</button>
   </div></footer>`;
   document.body.appendChild(el);
   root.classList.add("home-on");
@@ -360,5 +392,6 @@
   }
   el.querySelectorAll("[data-roof]").forEach(b => b.addEventListener("click", toRoof));
   window.MSHome = { toRoof };
+  if (location.hash === "#roof") setTimeout(() => { const t = el.querySelector("#h-roof"); t && el.scrollTo({ top: t.offsetTop - 64 }); }, 300);
   }
 })();
