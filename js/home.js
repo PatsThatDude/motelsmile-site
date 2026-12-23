@@ -68,7 +68,7 @@
   #home .hm-btn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:15px;padding:13px 22px;border-radius:999px;background:#fff;color:#0b0b0d}
   #home .hm-btn.hm-ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px #4a4a55}
   #home .hm-btn:hover{opacity:.88}
-  #home section.hm-blk{padding:84px 0;border-top:1px solid #1a1a1f}
+  #home section.hm-blk{padding:52px 0;border-top:1px solid #1a1a1f}
   #home h2{margin:0 0 28px;font:800 13px Inter,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#9a9aa5}
   #home .hm-rel{display:grid;grid-template-columns:minmax(0,220px) 1fr;gap:28px;align-items:center}
   #home .hm-cover{aspect-ratio:1;border-radius:6px;background:#141417 url(img/smile-logo-256.webp) 50%/55% no-repeat;border:1px solid #232329}
@@ -132,7 +132,7 @@
     #home .hm-mem{grid-template-columns:repeat(3,1fr);gap:8px}#home .hm-mem figcaption{display:block}#home .hm-mem figcaption b{display:block;font-size:16px}#home .hm-mem figcaption span{font-size:12px}
     #home .hm-show{grid-template-columns:84px 1fr}
     #home .hm-show .hm-t{grid-column:1/-1}
-    #home section.hm-blk{padding:60px 0}
+    #home section.hm-blk{padding:36px 0}
   }
   html.home-on,html.home-on body{overflow:hidden!important}
   @media (max-width:760px){#home .hm-photo img{height:auto;aspect-ratio:1200/1250;object-position:50% 50%;-webkit-mask-image:linear-gradient(#000 42%,transparent 80%);mask-image:linear-gradient(#000 42%,transparent 80%)}#home .hm-hero .hm-wrap{margin-top:-105px;padding:0 24px 48px}#home .hm-hero h1{font-size:clamp(52px,15vw,72px)}}
