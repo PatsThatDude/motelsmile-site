@@ -152,7 +152,6 @@
   #home .hm-hbar{align-items:start}
   #home .hm-np{display:block;padding:0}
   #home .hm-np .hm-row{display:flex;align-items:center;gap:14px;padding:0 16px;height:68px;box-sizing:border-box;cursor:pointer}
-  #home .hm-hbar .hm-fol{height:70px;padding-top:0;padding-bottom:0}
   #home .hm-np .hm-xbtn{all:unset;cursor:pointer;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;border:1px solid #33333b;transition:transform .35s}
   #home .hm-np .hm-xbtn:hover{color:#fff;border-color:var(--c)}
   #home .hm-np.open .hm-xbtn{transform:rotate(180deg)}
@@ -181,6 +180,20 @@
   #home .hm-join input[type=email]{padding:8px 14px;font-size:14px;min-width:180px}
   #home .hm-join .hm-btn{padding:8px 16px;font-size:13px}
   #home .hm-join .hm-msg{margin:0;flex-basis:100%;min-height:0}
+  #home .hm-fol{display:block;padding:0;width:300px;flex:none}
+  #home .hm-fol .hm-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:0 16px;height:68px;box-sizing:border-box;cursor:pointer}
+  #home .hm-fol .hm-cl b{font-size:19px}
+  #home .hm-fol .hm-xbtn{all:unset;flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;border:1px solid #33333b;transition:transform .35s}
+  #home .hm-fol.open .hm-xbtn{transform:rotate(180deg)}
+  #home .hm-fol .hm-xp{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.8,.2,1)}
+  #home .hm-fol.open .hm-xp{grid-template-rows:1fr}
+  #home .hm-fol .hm-xpin{overflow:hidden;min-height:0;padding:0 16px;opacity:0;transition:opacity .3s,padding .4s}
+  #home .hm-fol.open .hm-xpin{padding:16px;border-top:1px solid #26262d;opacity:1}
+  #home .hm-fol .hm-socrow{margin:0}
+  #home .hm-fol .hm-join{margin-top:14px}
+  #home .hm-fol .hm-join form{max-width:none}
+  #home .hm-fol .hm-join input[type=email]{min-width:0}
+  @media (max-width:760px){#home .hm-fol{width:auto}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -221,9 +234,12 @@
             </ol>
           </div></div>
         </div>
-        <button class="hm-card hm-fol" style="--c:#3ca8ff" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div></button>
+        <div class="hm-card hm-fol" style="--c:#3ca8ff">
+          <div class="hm-row" role="button" tabindex="0" aria-expanded="false"><div class="hm-cl"><small>Follow</small><b>@motelsmile</b><em>Socials</em></div><span class="hm-xbtn" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></span></div>
+          <div class="hm-xp"><div class="hm-xpin"><div class="hm-socrow">${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}<div class="hm-join"><span>Get new songs first</span><form><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-label="Email address"><button class="hm-btn" type="submit">Join</button></form><p class="hm-msg" role="status"></p></div></div></div></div>
+        </div>
       </div>
-      <div class="hm-socrow" hidden>${(C.socials || []).map(x => x.url ? `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>` : `<span class="hm-chip hm-soon">${esc(x.platform)} · soon</span>`).join("")}<div class="hm-join"><span>Get new songs first</span><form><input name="hp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0"><input type="email" name="email" required placeholder="your@email.com" autocomplete="email" aria-label="Email address"><button class="hm-btn" type="submit">Join</button></form><p class="hm-msg" role="status"></p></div></div>
+
     </div>
   </header>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
@@ -265,8 +281,9 @@
   const setX = o => { np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   xb.addEventListener("click", () => setX(!np.classList.contains("open")));
   np.querySelector(".hm-row").addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) setX(!np.classList.contains("open")); });
-  const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
-  fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
+  const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
+  const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
+  frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
   // mailing list (same endpoint as the roof)
   const form = el.querySelector("form"), msg = el.querySelector(".hm-msg");
