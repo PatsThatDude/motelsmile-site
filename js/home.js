@@ -229,7 +229,17 @@
   #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
   @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
   #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-  @media (max-width:760px){#home .hm-mem img{height:370px;object-position:50% 45%}}
+  @media (max-width:760px){
+    #home .hm-mem{transition:grid-template-columns .55s cubic-bezier(.2,.8,.2,1),gap .55s}
+    #home .hm-mem figure{min-width:0;overflow:hidden;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .4s}
+    #home .hm-mem img{height:530px;object-position:50% 45%;transition:height .55s cubic-bezier(.2,.8,.2,1)}
+    #home .hm-mem.f0{grid-template-columns:1fr 0fr 0fr}#home .hm-mem.f1{grid-template-columns:0fr 1fr 0fr}#home .hm-mem.f2{grid-template-columns:0fr 0fr 1fr}
+    #home .hm-mem.f0,#home .hm-mem.f1,#home .hm-mem.f2{gap:0}
+    #home .hm-mem.f0 figure:not(:nth-child(1)),#home .hm-mem.f1 figure:not(:nth-child(2)),#home .hm-mem.f2 figure:not(:nth-child(3)){opacity:0}
+    #home .hm-mem figure.on img{height:calc((100vw - 48px) * 765 / 720)}
+    #home .hm-mem figure.on figcaption{display:flex;gap:10px;align-items:baseline}
+    #home .hm-mem figcaption{white-space:nowrap}
+  }
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -341,6 +351,15 @@
   const setX = o => { np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   xb.addEventListener("click", () => setX(!np.classList.contains("open")));
   np.querySelector(".hm-row").addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) setX(!np.classList.contains("open")); });
+  // phone: tap a band strip to reveal the whole photo, tap again to go back
+  const mem = el.querySelector(".hm-mem");
+  mem && mem.addEventListener("click", e => {
+    if (!matchMedia("(max-width:760px)").matches) return;
+    const f = e.target.closest("figure"); if (!f) return;
+    const i = [...mem.children].indexOf(f), on = f.classList.contains("on");
+    mem.classList.remove("f0", "f1", "f2"); [...mem.children].forEach(c => c.classList.remove("on"));
+    if (!on) { mem.classList.add("f" + i); f.classList.add("on"); }
+  });
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
   const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
