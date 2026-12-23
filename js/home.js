@@ -228,6 +228,7 @@
   #home .hm-rtxt li b{font-weight:600;color:#fff}#home .hm-rtxt li span{font-size:14px;color:#9a9aa5}
   #home .hm-rtxt .hm-rnote{margin:0;font-size:14px;color:#9a9aa5}
   @media (max-width:760px){#home .hm-rf{grid-template-columns:1fr;gap:24px}#home .hm-sticker{top:12px;right:12px;font-size:11px}}
+  #home .hm-rsoc{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -297,6 +298,7 @@
           <li><b>The Smile Lounge</b><span>Spin our records on the turntable.</span></li>
         </ul>
         <p class="hm-rnote">Follow us to hear the day it opens.</p>
+        <div class="hm-rsoc">${(C.socials || []).filter(x => x.url).map(x => `<a class="hm-chip" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.platform)}</a>`).join("")}</div>
       </div>
     </div>
   </div></section>
