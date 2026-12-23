@@ -236,6 +236,8 @@
     #home .hm-mem.f0{grid-template-columns:4fr 1fr 1fr}#home .hm-mem.f1{grid-template-columns:1fr 4fr 1fr}#home .hm-mem.f2{grid-template-columns:1fr 1fr 4fr}
     #home .hm-mem figure.on figcaption{display:flex;gap:10px;align-items:baseline}
     #home .hm-mem figcaption{white-space:nowrap;overflow:hidden;text-overflow:clip}
+    #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height .55s cubic-bezier(.2,.8,.2,1),transform .55s cubic-bezier(.2,.8,.2,1)}
+    #home .hm-mem figure.on img{transform:none}
   }
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
