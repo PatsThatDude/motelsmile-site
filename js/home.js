@@ -105,7 +105,7 @@
   #home input[type=email]:focus{outline:2px solid #fff;outline-offset:2px}
   #home .hm-msg{margin:12px 0 0;font-size:14px;color:#9a9aa5;min-height:1.4em}
   #home .hm-nl p{color:#c9c9d1;margin:0 0 22px;max-width:46ch}
-  #home footer{padding:56px 0 40px;border-top:1px solid #1a1a1f;color:#9a9aa5;font-size:14px}
+  #home footer{padding:56px 0 120px;border-top:1px solid #1a1a1f;color:#9a9aa5;font-size:14px}
   #home footer .hm-wrap{display:flex;flex-wrap:wrap;gap:24px;justify-content:space-between;align-items:center}
   #home footer .hm-soc{display:flex;gap:16px;flex-wrap:wrap}
   #home footer a{text-decoration:none}
@@ -155,26 +155,13 @@
   #home .hm-mini.on{transform:none}
   #home .hm-mbar{position:absolute;left:0;right:0;top:0;height:2px;background:#2a2a31}#home .hm-mbar i{display:block;height:100%;width:0;background:var(--c)}
   #home .hm-mopen{all:unset;cursor:pointer;flex:1;display:flex;align-items:center;gap:12px;min-width:0}
-  #home .hm-mart,#home .hm-sart{display:block;flex:none;border-radius:8px;background:#141417 url(img/smile-logo-256.webp) 50%/62% no-repeat;border:1px solid #2a2a31}
+  #home .hm-mart{display:block;flex:none;border-radius:8px;background:#141417 url(img/smile-logo-256.webp) 50%/62% no-repeat;border:1px solid #2a2a31}
   #home .hm-mart{width:42px;height:42px}
   #home .hm-mini small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
-  #home .hm-mini b{display:block;font:600 15px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #home .hm-mrow b{display:block;font:600 15px Inter,sans-serif;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #home .hm-mini .hm-pp{width:40px;height:40px;background:transparent;color:#fff;border:2px solid var(--c)}
-  #home .hm-sheet{position:fixed;inset:0;z-index:30;display:grid;place-items:center}
-  #home .hm-sheet[hidden]{display:none}
-  #home .hm-sbg{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:hmfade .3s}
-  #home .hm-spanel{position:relative;width:min(460px,92vw);max-height:90vh;overflow:auto;padding:28px 28px 20px;border-radius:20px;background:linear-gradient(180deg,#1a1320,#0e0e12 45%);border:1px solid #2a2a31;box-shadow:0 0 40px color-mix(in srgb,var(--c) 25%,transparent);animation:hmup .35s cubic-bezier(.2,.8,.2,1)}
-  @keyframes hmup{from{transform:translateY(40px);opacity:0}}@keyframes hmfade{from{opacity:0}}
-  #home .hm-sclose{all:unset;cursor:pointer;position:absolute;top:14px;right:14px;width:36px;height:36px;display:grid;place-items:center;border-radius:50%;color:#c9c9d1;background:rgba(255,255,255,.06)}
-  #home .hm-sart{width:min(260px,60vw);aspect-ratio:1;margin:8px auto 22px;box-shadow:0 20px 50px rgba(0,0,0,.6)}
-  #home .hm-shead small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--c)}
-  #home .hm-shead h3{margin:4px 0 2px;font:800 30px/1.1 "Inter Tight",Inter,sans-serif;color:#fff}
-  #home .hm-shead span{font-size:14px;color:#9a9aa5}
   #home .hm-sbar{margin-top:20px;height:5px}#home .hm-sbar i{background:var(--c)}
   #home .hm-stimes{display:flex;justify-content:space-between;font-size:12px;color:#9a9aa5;margin-top:8px;font-variant-numeric:tabular-nums}
-  #home .hm-sctl{display:flex;justify-content:center;margin:10px 0 18px}
-  #home .hm-bigpp{width:68px;height:68px;background:#fff;color:#0b0b0d}#home .hm-bigpp svg{width:24px;height:24px}
-  #home .hm-sicons{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
   #home .hm-tracks{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid #23232a}
   #home .hm-tracks li{display:grid;grid-template-columns:34px 1fr auto;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid #18181d;font-size:15px}
   #home .hm-tracks .hm-tn{font-size:12px;color:#6a6a75;font-variant-numeric:tabular-nums}
@@ -182,7 +169,23 @@
   #home .hm-tracks .hm-tl{font-size:12px;color:#6a6a75}
   #home .hm-tracks li.on b,#home .hm-tracks li.on .hm-tn{color:var(--c)}
   #home .hm-tracks li.soon{opacity:.55}
-  @media (max-width:760px){#home .hm-sheet{place-items:end stretch}#home .hm-spanel{width:100%;max-height:100%;height:100%;border-radius:0;padding:max(20px,env(safe-area-inset-top)) 22px 30px}#home .hm-sart{width:min(300px,74vw);margin-top:36px}#home .hm-mini{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}}
+  #home .hm-mini{flex-direction:column;align-items:stretch;gap:0;padding:0}
+  #home .hm-mrow{display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px}
+  #home .hm-mini em{display:none;font-style:normal;font-size:12px;color:#9a9aa5}
+  #home .hm-mx{display:none;padding:14px 18px 6px}
+  #home .hm-mini.open .hm-mx{display:block;animation:hmgrow .3s ease-out}
+  @keyframes hmgrow{from{opacity:0;transform:translateY(16px)}}
+  #home .hm-mini.open .hm-mbar{display:none}
+  #home .hm-mini.open .hm-mrow{order:-1;padding:16px 16px 0}
+  #home .hm-mini.open .hm-mart{width:64px;height:64px}
+  #home .hm-mini.open .hm-mrow b{font:800 22px/1.15 "Inter Tight",Inter,sans-serif}
+  #home .hm-mini.open em{display:block}
+  #home .hm-mini.open .hm-pp{width:52px;height:52px;background:#fff;color:#0b0b0d;border-color:#fff}
+  #home .hm-mini .hm-xbtn{transition:transform .3s}
+  #home .hm-mini.open .hm-xbtn{transform:rotate(180deg)}
+  #home .hm-mx .hm-sbar{height:5px}#home .hm-mx .hm-sbar i{background:var(--c)}
+  #home .hm-mx .hm-tracks{max-height:min(44vh,380px);overflow:auto;margin-top:12px;padding-top:4px}
+  @media (max-width:760px){#home .hm-mini{left:8px;right:8px;bottom:max(8px,env(safe-area-inset-bottom))}#home .hm-mini.open{left:0;right:0;bottom:0;border-radius:18px 18px 0 0;padding-bottom:env(safe-area-inset-bottom)}#home .hm-mx .hm-tracks{max-height:46vh}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -238,26 +241,21 @@
   </div></footer>
   <div class="hm-mini" style="--c:#ff3d7f" aria-hidden="true">
     <div class="hm-mbar"><i></i></div>
-    <button class="hm-mopen" data-open-player aria-label="Open player"><span class="hm-mart"></span><span class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></span></button>
-    <button class="hm-pp" aria-label="Play">${play}</button>
-    <button class="hm-xbtn" data-open-player aria-label="Open player">${upArrow}</button>
-  </div>
-  <div class="hm-sheet" role="dialog" aria-modal="true" aria-label="Player" hidden style="--c:#ff3d7f">
-    <div class="hm-sbg" data-close-player></div>
-    <div class="hm-spanel">
-      <button class="hm-sclose" data-close-player aria-label="Close player"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></button>
-      <div class="hm-sart"></div>
-      <div class="hm-shead"><small>Now playing</small><h3>${esc(feat.title || featRec.title || "Don't Mind It")}</h3><span>Motel Smile · ${esc(feat.status || "Out now")}</span></div>
+    <div class="hm-mx">
       <div class="hm-sbar hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div>
       <div class="hm-stimes"><span class="hm-tcur">0:00</span><span class="hm-tdur">${esc(feat.length || "0:00")}</span></div>
-      <div class="hm-sctl"><button class="hm-pp hm-bigpp" aria-label="Play">${play}</button></div>
-      ${Object.values(links).some(Boolean) ? `<div class="hm-sicons">${linkChip("spotify", "Spotify")}${linkChip("apple", "Apple Music")}${linkChip("youtube", "YouTube")}${linkChip("bandcamp", "Bandcamp")}</div>` : ""}
       <ol class="hm-tracks">
         <li class="on"><span class="hm-tn">01</span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">${esc(feat.length || "")}</span></li>
         ${records.filter(r => r.soon).map((r, i) => `<li class="soon"><span class="hm-tn">${String(i + 2).padStart(2, "0")}</span><b>${esc(r.title)}</b><span class="hm-tl">Coming soon</span></li>`).join("")}
       </ol>
     </div>
-  </div>`;
+    <div class="hm-mrow">
+      <button class="hm-mopen" data-open-player aria-label="Open player"><span class="hm-mart"></span><span class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><em>Motel Smile · ${esc(feat.status || "Out now")}</em></span></button>
+      <button class="hm-pp" aria-label="Play">${play}</button>
+      <button class="hm-xbtn" data-toggle-player aria-expanded="false" aria-label="Open player">${upArrow}</button>
+    </div>
+  </div>
+`;
   document.body.appendChild(el);
   root.classList.add("home-on");
 
@@ -285,14 +283,17 @@
     bars.forEach(bar => bar.addEventListener("click", e => { if (!au.duration) return; const r = bar.getBoundingClientRect(); au.currentTime = (e.clientX - r.left) / r.width * au.duration; }));
   }
 
-  const sheet = el.querySelector(".hm-sheet"), mini = el.querySelector(".hm-mini"), np = el.querySelector(".hm-np");
-  const openP = () => { sheet.hidden = false; };
-  const closeP = () => { sheet.hidden = true; };
+  const mini = el.querySelector(".hm-mini"), np = el.querySelector(".hm-np"), mx = mini.querySelector("[data-toggle-player]");
+  let heroGone = false;
+  const sync = () => { const on = heroGone || mini.classList.contains("open"); mini.classList.toggle("on", on); mini.setAttribute("aria-hidden", !on); };
+  const setP = o => { mini.classList.toggle("open", o); mx.setAttribute("aria-expanded", o); mx.setAttribute("aria-label", o ? "Close player" : "Open player"); sync(); };
+  const openP = () => setP(true);
+  mx.addEventListener("click", () => setP(!mini.classList.contains("open")));
   el.querySelectorAll("[data-open-player]").forEach(b => b.addEventListener("click", openP));
-  el.querySelectorAll("[data-close-player]").forEach(b => b.addEventListener("click", closeP));
   np.addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) openP(); });
-  addEventListener("keydown", e => { if (e.key === "Escape" && !sheet.hidden) closeP(); });
-  new IntersectionObserver(([en]) => { const on = !en.isIntersecting && en.boundingClientRect.top < 0; mini.classList.toggle("on", on); mini.setAttribute("aria-hidden", !on); }, { root: el }).observe(np);
+  addEventListener("keydown", e => { if (e.key === "Escape") setP(false); });
+  const chk = () => { const g = np.getBoundingClientRect().bottom < 64; if (g !== heroGone) { heroGone = g; sync(); } };
+  el.addEventListener("scroll", chk, { passive: true }); addEventListener("resize", chk); chk();
   const fol = el.querySelector(".hm-fol"), srow = el.querySelector(".hm-socrow");
   fol && fol.addEventListener("click", () => { const o = srow.hidden; srow.hidden = !o; fol.setAttribute("aria-expanded", o); });
 
