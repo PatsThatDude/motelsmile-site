@@ -281,7 +281,7 @@
   </header>
   <section class="hm-blk" id="h-about"><div class="hm-wrap hm-about">
     <h2>The band</h2>
-    <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=7" width="720" height="765" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
+    <div class="hm-mem">${(band.members || []).map(m => `<figure><img src="img/home/${esc(m.name.toLowerCase())}.webp?v=9" width="720" height="765" alt="${esc(m.name)}" loading="lazy"><figcaption><b>${esc(m.name)}</b><span>${esc(m.role)}</span></figcaption></figure>`).join("")}</div>
   </div></section>
   <section class="hm-blk hm-roof" id="h-roof"><div class="hm-wrap">
     <h2>The Roof</h2>
