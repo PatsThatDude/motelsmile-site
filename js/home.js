@@ -377,7 +377,8 @@
   }
 
   const np = el.querySelector(".hm-np"), xb = el.querySelector(".hm-xbtn");
-  const setX = o => { np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
+  const phoneOnly = () => matchMedia("(max-width:760px)").matches;
+  const setX = o => { if (o && phoneOnly()) { const f = el.querySelector(".hm-fol"); f && f.classList.contains("open") && f.querySelector(".hm-row").click(); } np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   xb.addEventListener("click", () => setX(!np.classList.contains("open")));
   np.querySelector(".hm-row").addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) setX(!np.classList.contains("open")); });
   // phone: tap a band strip to reveal the whole photo, tap again to go back
@@ -401,7 +402,7 @@
     setFocus(step);
   }, 5000);
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
-  const togF = () => { const o = !fol.classList.contains("open"); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
+  const togF = () => { const o = !fol.classList.contains("open"); if (o && phoneOnly() && np.classList.contains("open")) setX(false); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
   // open player: waveform, record, pulse
