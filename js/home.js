@@ -238,6 +238,24 @@
     #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height 1.1s cubic-bezier(.65,0,.35,1),transform 1.1s cubic-bezier(.65,0,.35,1)}
     #home .hm-mem figure.on img{transform:none}
   }
+  @media (max-width:760px){
+    #home .hm-hbar{grid-template-columns:minmax(0,1fr) auto;gap:10px}
+    #home .hm-np .hm-row{gap:10px;padding:0 10px 0 14px}
+    #home .hm-np .hm-row .hm-bar{display:none}
+    #home .hm-np .hm-row .hm-cl{flex:1;min-width:0}
+    #home .hm-np .hm-row .hm-cl b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
+    #home .hm-np .hm-pp{width:38px;height:38px}
+    #home .hm-np .hm-xbtn,#home .hm-fol .hm-xbtn{width:28px;height:28px}
+    #home .hm-hbar>.hm-card:not(.open) .hm-xbtn{display:none}
+    #home .hm-hbar .hm-card small{white-space:nowrap;letter-spacing:.14em}
+    #home .hm-fol{width:136px;min-width:0}
+    #home .hm-fol.open{width:auto}
+    #home .hm-fol .hm-row{padding:0 10px 0 12px;gap:6px}
+    #home .hm-fol .hm-cl b{font-size:14px}
+    #home .hm-hbar>.hm-card.open{grid-column:1/-1}
+    #home .hm-hbar>.hm-fol.open{order:2}
+  }
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-fol{width:118px}#home .hm-fol .hm-cl b{font-size:12.5px}#home .hm-np .hm-row .hm-cl b{font-size:13px}#home .hm-hbar .hm-card small{font-size:9px;letter-spacing:.1em}#home .hm-np .hm-pp{width:34px;height:34px}#home .hm-np .hm-row,#home .hm-fol .hm-row{padding:0 8px 0 10px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
