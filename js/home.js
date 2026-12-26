@@ -264,8 +264,13 @@
     #home .hm-hbar>.hm-card>.hm-row{display:none}
     #home .hm-hbar>.hm-card.open{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(14,14,18,.85);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px}
     #home .hm-hbar>.hm-card.open .hm-xpin{border-top:0}
+    #home .hm-hero{overflow:visible}
+    #home .hm-hbar>.hm-fol.open{position:absolute;z-index:30;right:24px;top:var(--pt,0);width:min(330px,calc(100% - 48px));margin:0;background:#0e0e12;box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 14px rgba(58,160,255,.35);transform-origin:calc(100% - 34px) 0;animation:hmpop .2s cubic-bezier(.2,.8,.2,1)}
+    #home .hm-hbar>.hm-fol.open::before{content:"";position:absolute;top:-7px;right:28px;width:12px;height:12px;background:#0e0e12;border-left:1.5px solid rgba(58,160,255,.7);border-top:1.5px solid rgba(58,160,255,.7);transform:rotate(45deg)}
+    #home .hm-hbar>.hm-fol.open .hm-xp{transition:none}
   }
   @keyframes hmspin{to{transform:rotate(360deg)}}
+  @keyframes hmpop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
   @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:9px}#home .hm-hfol b{font-size:13px}#home .hm-hfol small{font-size:9px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -414,7 +419,8 @@
       au.addEventListener("pause", () => { rec.classList.remove("playing"); badge.innerHTML = pI; rb.setAttribute("aria-label", "Play Don't Mind It"); });
     }
     rt.addEventListener("click", () => setX(!np.classList.contains("open")));
-    rf.addEventListener("click", togF);
+    rf.addEventListener("click", e => { e.stopPropagation(); if (!fol.classList.contains("open") && phoneOnly()) { const w = rf.closest(".hm-wrap").getBoundingClientRect(); fol.style.setProperty("--pt", (rf.getBoundingClientRect().bottom - w.top + 14) + "px"); } togF(); });
+    document.addEventListener("click", e => { if (phoneOnly() && fol.classList.contains("open") && !fol.contains(e.target)) togF(); });
   }
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
