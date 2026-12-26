@@ -238,42 +238,32 @@
     #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height 1.1s cubic-bezier(.65,0,.35,1),transform 1.1s cubic-bezier(.65,0,.35,1)}
     #home .hm-mem figure.on img{transform:none}
   }
+  #home .hm-rec{display:none}
   @media (max-width:760px){
-    #home .hm-hbar{grid-template-columns:minmax(0,1fr) auto;gap:10px}
-    #home .hm-np .hm-row{gap:10px;padding:0 10px 0 14px}
-    #home .hm-np .hm-row .hm-bar{display:none}
-    #home .hm-np .hm-row .hm-cl{flex:1;min-width:0}
-    #home .hm-np .hm-row .hm-cl b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
-    #home .hm-np .hm-pp{width:38px;height:38px}
-    #home .hm-np .hm-xbtn,#home .hm-fol .hm-xbtn{width:28px;height:28px}
-    #home .hm-hbar>.hm-card:not(.open) .hm-xbtn{display:none}
-    #home .hm-hbar .hm-card small{white-space:nowrap;letter-spacing:.14em}
-    #home .hm-fol{width:136px;min-width:0}
-    #home .hm-fol.open{width:auto}
-    #home .hm-fol .hm-row{padding:0 10px 0 12px;gap:6px}
-    #home .hm-fol .hm-cl b{font-size:14px}
-    #home .hm-hbar{gap:0 10px}
-    #home .hm-hbar>.hm-np{grid-column:1;grid-row:1}
-    #home .hm-hbar>.hm-fol{grid-column:2;grid-row:1}
-    #home .hm-hbar .hm-xbtn{display:none!important}
-    #home .hm-hbar>.hm-card.open{display:contents}
-    #home .hm-hbar>.hm-card:not(.open){margin-bottom:10px}
-    #home .hm-hbar>.hm-card.open>.hm-row{grid-row:1;align-self:start;position:relative;z-index:2;height:82.5px;padding-bottom:13px;margin-bottom:-1.5px;background:#0e0e12;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);border-bottom:0;border-radius:12px 12px 0 0;box-shadow:0 -6px 14px -6px color-mix(in srgb,var(--c) 35%,transparent)}
-    #home .hm-hbar>.hm-card.open>.hm-row::before{content:"";position:absolute;bottom:-1px;width:14px;height:15.5px}
-    #home .hm-hbar>.hm-card.open>.hm-row::after{content:"";position:absolute;bottom:0.5px;width:14px;height:14px;box-sizing:border-box;border:0 solid color-mix(in srgb,var(--c) 70%,transparent);border-bottom-width:1.5px}
-    #home .hm-hbar>.hm-np.open>.hm-row::before,#home .hm-hbar>.hm-np.open>.hm-row::after{left:100%}
-    #home .hm-hbar>.hm-np.open>.hm-row::after{border-left-width:1.5px;border-bottom-left-radius:14px}
-    #home .hm-hbar>.hm-np.open>.hm-row::before{background:radial-gradient(circle at 100% 0.5px,transparent 12.5px,#0e0e12 13px)}
-    #home .hm-hbar>.hm-fol.open>.hm-row::before,#home .hm-hbar>.hm-fol.open>.hm-row::after{right:100%}
-    #home .hm-hbar>.hm-fol.open>.hm-row::after{border-right-width:1.5px;border-bottom-right-radius:14px}
-    #home .hm-hbar>.hm-fol.open>.hm-row::before{background:radial-gradient(circle at 0 0.5px,transparent 12.5px,#0e0e12 13px)}
-    #home .hm-hbar>.hm-np.open>.hm-row{grid-column:1}
-    #home .hm-hbar>.hm-fol.open>.hm-row{grid-column:2;width:136px}
-    #home .hm-hbar>.hm-card.open>.hm-xp{grid-column:1/-1;grid-row:2;background:#0e0e12;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:0 12px 12px 12px}
-    #home .hm-hbar>.hm-fol.open>.hm-xp{border-radius:12px 0 12px 12px}
+    #home .hm-hbar{display:block}
+    #home .hm-rec{display:flex;align-items:center;gap:18px}
+    #home .hm-recbtn{all:unset;cursor:pointer;flex:none;position:relative;width:88px;height:88px;border-radius:50%}
+    #home .hm-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0d0d10 0 1.5px,#1d1d24 1.5px 3px);border:1.5px solid rgba(255,61,127,.7);box-shadow:0 0 20px rgba(255,61,127,.33);display:grid;place-items:center;animation:hmspin 3.2s linear infinite;animation-play-state:paused}
+    #home .hm-rec.playing .hm-disc{animation-play-state:running}
+    #home .hm-disc span{width:38px;height:38px;border-radius:50%;background:#ff3d7f;display:grid;place-items:center}
+    #home .hm-disc img{width:32px;height:32px}
+    #home .hm-badge{position:absolute;right:-4px;bottom:-4px;width:32px;height:32px;border-radius:50%;background:#0e0e12;border:2px solid #ff3d7f;display:grid;place-items:center;color:#fff}
+    #home .hm-badge svg{width:12px;height:12px}
+    #home .hm-rinfo{min-width:0}
+    #home .hm-rinfo small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ff3d7f}
+    #home .hm-rtitle{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 19px Inter,sans-serif;color:#fff;white-space:nowrap;margin:3px 0 10px}
+    #home .hm-rtitle svg{flex:none;color:#ff3d7f;transition:transform .35s}
+    #home .hm-np.open~.hm-rec .hm-rtitle svg,#home .hm-rec.pl-open .hm-rtitle svg{transform:rotate(180deg)}
+    #home .hm-rfol{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1.5px solid rgba(58,160,255,.7);box-shadow:0 0 12px rgba(58,160,255,.25);font:600 13px Inter,sans-serif;color:#fff;white-space:nowrap}
+    #home .hm-rfol em{font-style:normal;color:#3aa0ff}
+    #home .hm-rec.fo-open .hm-rfol{background:rgba(58,160,255,.14)}
+    #home .hm-hbar>.hm-card{display:block;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0}
+    #home .hm-hbar>.hm-card>.hm-row{display:none}
+    #home .hm-hbar>.hm-card.open{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(14,14,18,.85);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px}
     #home .hm-hbar>.hm-card.open .hm-xpin{border-top:0}
   }
-  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-fol,#home .hm-hbar>.hm-fol.open>.hm-row{width:118px}#home .hm-fol .hm-cl b{font-size:12.5px}#home .hm-np .hm-row .hm-cl b{font-size:13px}#home .hm-hbar .hm-card small{font-size:9px;letter-spacing:.1em}#home .hm-np .hm-pp{width:34px;height:34px}#home .hm-np .hm-row,#home .hm-fol .hm-row{padding:0 8px 0 10px}}
+  @keyframes hmspin{to{transform:rotate(360deg)}}
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -296,6 +286,10 @@
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
       <h1>Motel Smile</h1>
       <div class="hm-hbar">
+        <div class="hm-rec">
+          <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
+          <div class="hm-rinfo"><small>Now playing</small><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><button class="hm-rfol" aria-expanded="false"><em>Follow</em>@motelsmile</button></div>
+        </div>
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
           <div class="hm-row">
             <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>
@@ -403,6 +397,22 @@
   }, 5000);
   const fol = el.querySelector(".hm-fol"), frow = fol.querySelector(".hm-row");
   const togF = () => { const o = !fol.classList.contains("open"); if (o && phoneOnly() && np.classList.contains("open")) setX(false); fol.classList.toggle("open", o); frow.setAttribute("aria-expanded", o); };
+  // phone: record player
+  const rec = el.querySelector(".hm-rec");
+  if (rec) {
+    const rb = rec.querySelector(".hm-recbtn"), badge = rec.querySelector(".hm-badge"), rt = rec.querySelector(".hm-rtitle"), rf = rec.querySelector(".hm-rfol");
+    const sync = () => { rec.classList.toggle("pl-open", np.classList.contains("open")); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", np.classList.contains("open")); rf.setAttribute("aria-expanded", fol.classList.contains("open")); };
+    new MutationObserver(sync).observe(np, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(sync).observe(fol, { attributes: true, attributeFilter: ["class"] });
+    rb.addEventListener("click", () => { if (au) au.paused ? au.play() : au.pause(); });
+    if (au) {
+      const pI = '<svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg>', zI = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+      au.addEventListener("play", () => { rec.classList.add("playing"); badge.innerHTML = zI; rb.setAttribute("aria-label", "Pause"); });
+      au.addEventListener("pause", () => { rec.classList.remove("playing"); badge.innerHTML = pI; rb.setAttribute("aria-label", "Play Don't Mind It"); });
+    }
+    rt.addEventListener("click", () => setX(!np.classList.contains("open")));
+    rf.addEventListener("click", togF);
+  }
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
   // open player: waveform, record, pulse
