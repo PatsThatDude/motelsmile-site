@@ -261,6 +261,21 @@
     #home .hm-hfol b svg{width:12px;height:12px;margin-left:5px;color:#3aa0ff;vertical-align:0}
     #home .hm-hfol[aria-expanded=true] b{color:#3aa0ff}
     #home .hm-rtitle{margin-bottom:0}
+    #home .hm-rinfo{flex:1}
+    #home .hm-rinfo small{display:flex;justify-content:space-between;align-items:baseline}
+    #home .hm-rtime{font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#8b8b95;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #home .hm-rwave .hm-wave{height:38px;margin-top:10px}
+    #home .hm-recbtn{width:104px;height:104px}
+    #home .hm-disc span{width:44px;height:44px}#home .hm-disc img{width:38px;height:38px}
+    #home .hm-np .hm-deck,#home .hm-np .hm-main{display:none}
+    #home .hm-np .hm-side{gap:0}
+    #home .hm-crate .hm-swipe{display:none}
+    #home .hm-crow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;overflow:visible;padding:4px 0 2px}
+    #home .hm-slv{width:auto;height:auto;aspect-ratio:1;margin:0;padding:7px}
+    #home .hm-slv:hover,#home .hm-slv:focus{margin:0}
+    #home .hm-slv{min-width:0;transform:none}
+    #home .hm-slv b{font-size:10px;line-height:1.15;white-space:normal;overflow-wrap:break-word}
+    #home .hm-slv span{display:none}
     #home .hm-hbar>.hm-card{display:block;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0}
     #home .hm-hbar>.hm-card>.hm-row{display:none}
     #home .hm-hbar>.hm-card.open{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(14,14,18,.85);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px}
@@ -289,7 +304,7 @@
   #home .hm-sheet .hm-join input[type=email]{min-width:0;padding:12px 16px;font-size:15px}
   #home .hm-sheet .hm-join .hm-btn{padding:12px 20px;font-size:14px}
   #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
-  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-ttl{gap:4px}}
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:88px;height:88px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-crow{grid-template-columns:repeat(3,minmax(0,1fr))}#home .hm-ttl{gap:4px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -314,7 +329,7 @@
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
-          <div class="hm-rinfo"><small>Now playing</small><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div>
+          <div class="hm-rinfo"><small>Now playing<span class="hm-rtime">0:00</span></small><div class="hm-rtop2"><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="hm-rwave"></div></div>
         </div>
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
           <div class="hm-row">
@@ -330,7 +345,7 @@
             <div class="hm-side">
               <button class="hm-main" aria-label="Play ${esc(feat.title || "Don't Mind It")}"><span class="hm-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">Single · ${esc(feat.status || "Out now")} · ${esc(feat.length || "")}</span></button>
               <div class="hm-wave" role="slider" aria-label="Seek" tabindex="0"><canvas></canvas></div>
-              ${(() => { const soon = records.filter(r => r.soon); if (!soon.length) return ""; return `<div class="hm-crate"><small>Coming soon <em>${soon.length} songs · swipe</em></small><div class="hm-crow">${soon.map((r, i) => `<div class="hm-slv" style="--r:${((i * 37) % 7) - 3}deg;--h:${(i * 47) % 360}"><b>${esc(r.title)}</b><span>Coming soon</span></div>`).join("")}</div></div>`; })()}
+              ${(() => { const soon = records.filter(r => r.soon); if (!soon.length) return ""; return `<div class="hm-crate"><small>Coming soon <em>${soon.length} songs<i class="hm-swipe"> · swipe</i></em></small><div class="hm-crow">${soon.map((r, i) => `<div class="hm-slv" style="--r:${((i * 37) % 7) - 3}deg;--h:${(i * 47) % 360}"><b>${esc(r.title)}</b><span>Coming soon</span></div>`).join("")}</div></div>`; })()}
             </div>
           </div></div>
         </div>
@@ -437,6 +452,9 @@
       au.addEventListener("pause", () => { rec.classList.remove("playing"); badge.innerHTML = pI; rb.setAttribute("aria-label", "Play Don't Mind It"); });
     }
     rt.addEventListener("click", () => setX(!np.classList.contains("open")));
+    const wv = el.querySelector(".hm-wave"); if (wv && phoneOnly()) rec.querySelector(".hm-rwave").appendChild(wv);
+    const rtm = rec.querySelector(".hm-rtime"), mm = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+    if (au) { const up = () => rtm.textContent = isFinite(au.duration) ? (au.currentTime ? mm(au.currentTime) + " / " : "") + mm(au.duration) : ""; ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, up)); up(); }
     // phone: Follow opens a bottom sheet
     const arr = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
     const links = [...fol.querySelectorAll("a.hm-chip")].map(a => { let u = a.href; if (/youtube\.com/.test(u)) u += (u.includes("?") ? "&" : "?") + "sub_confirmation=1"; return `<a class="hm-stile" href="${u}" target="_blank" rel="noopener">${a.textContent}${arr}</a>`; }).join("");
@@ -472,7 +490,7 @@
     }
     au.addEventListener("timeupdate", draw); addEventListener("resize", draw);
     new MutationObserver(() => setTimeout(draw, 420)).observe(np2, { attributes: true, attributeFilter: ["class"] });
-    const seekTo = e => { if (!au.duration) return; const r = wave.getBoundingClientRect(); au.currentTime = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)) * au.duration; draw(); };
+    const seekTo = e => { const r = wave.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (!au.duration) { au.addEventListener("loadedmetadata", () => { au.currentTime = f * au.duration; draw(); }, { once: true }); return; } au.currentTime = f * au.duration; draw(); };
     let wd = false; wave.addEventListener("pointerdown", e => { wd = true; wave.setPointerCapture(e.pointerId); if (au.paused) au.play(); seekTo(e); });
     wave.addEventListener("pointermove", e => wd && seekTo(e)); wave.addEventListener("pointerup", () => wd = false);
     // record: spins at 33 rpm while playing, drag to scratch
