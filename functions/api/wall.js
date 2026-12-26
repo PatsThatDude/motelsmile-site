@@ -1,3 +1,4 @@
+import {adminBlocked,adminFailed} from "./_guard.js";
 // Fan graffiti wall.  GET -> approved names.  POST {name,color,hp} -> pending (band approves).
 // Admin: POST {admin:<key>, action:"list"|"approve"|"reject"|"remove", id}
 const J=(o,s=200,c="no-store")=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json","cache-control":c}});
@@ -15,7 +16,8 @@ export async function onRequestPost({request,env}){
   if(!env.LIST) return J({ok:false,error:"not set up"},503);
   let d={}; try{ d=await request.json(); }catch(e){ return J({ok:false,error:"bad request"},400); }
   if(d.admin!==undefined){
-    if(await sha(String(d.admin))!==ADMIN_SHA256) return J({ok:false,error:"wrong key"},403);
+    if(await adminBlocked(env,request)) return J({ok:false,error:"Too many wrong keys. Try again in 15 minutes."},429);
+    if(await sha(String(d.admin))!==ADMIN_SHA256){ await adminFailed(env,request); return J({ok:false,error:"wrong key"},403); }
     let p=await get(env,"wall:pending"), a=await get(env,"wall:approved");
     if(d.action==="approve"){ const x=p.find(x=>x.id===d.id); if(x){ p=p.filter(y=>y.id!==d.id); a.unshift({...x,ok:new Date().toISOString()}); a=a.slice(0,40); } }
     if(d.action==="reject") p=p.filter(y=>y.id!==d.id);

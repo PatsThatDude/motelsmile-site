@@ -4,6 +4,7 @@
 // POST {suggest,artist,hp} -> adds a fan pick to the board (and votes for it if they haven't voted today)
 // Admin: POST {admin:<key>, action:"remove", k}
 import {verify} from "./_catalog.js";
+import {adminBlocked,adminFailed} from "./_guard.js";
 const J=(o,s=200,c="no-store")=>new Response(JSON.stringify(o),{status:s,headers:{"content-type":"application/json","cache-control":c}});
 const ADMIN_SHA256="361ee6ece6ff7358d56d103110a6ddda8ff5b8ce0291147ebe4faadb983bde7a";
 const DEF=[["sunshine","Sunshine of Your Love","Cream"],["whycantthis","Why Can't This Be Love","Van Halen"],["sledgehammer","Sledgehammer","Peter Gabriel"],["ishotsheriff","I Shot the Sheriff","Clapton/Marley"],["waituntil","Wait Until Tomorrow","John Mayer Trio"],["alwaysrun","Always on the Run","Lenny Kravitz"],["thedoor","The Door","Teddy Swims"]];
@@ -30,7 +31,8 @@ export async function onRequestPost({request,env}){
   if(!env.LIST) return J({ok:false,error:"The request line is down. Try later."},503);
   let d={}; try{ d=await request.json(); }catch(e){ return J({ok:false,error:"bad request"},400); }
   if(d.admin!==undefined){
-    if(await hx(String(d.admin))!==ADMIN_SHA256) return J({ok:false,error:"wrong key"},403);
+    if(await adminBlocked(env,request)) return J({ok:false,error:"Too many wrong keys. Try again in 15 minutes."},429);
+    if(await hx(String(d.admin))!==ADMIN_SHA256){ await adminFailed(env,request); return J({ok:false,error:"wrong key"},403); }
     let F=await getJ(env,"cov:fan",[]);
     if(d.action==="remove"){ F=F.filter(x=>x.k!==d.k); await env.LIST.put("cov:fan",JSON.stringify(F)); }
     return J({ok:true,fan:F});
