@@ -291,6 +291,10 @@
   }
   @keyframes hmspin{to{transform:rotate(360deg)}}
   #home .hm-sheet{position:fixed;inset:0;z-index:200;pointer-events:none}
+  #home.hm-locked,html.hm-locked,html.hm-locked body{overflow:hidden!important}
+  #home .hm-sbg{touch-action:none}
+  #home .hm-sheet,#home .hm-spanel{overscroll-behavior:contain}
+  #home .hm-sheet.open .hm-spanel{touch-action:pan-y}
   #home .hm-sbg{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
   #home .hm-spanel{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;background:#0e0e12;border-top:1.5px solid rgba(58,160,255,.7);border-radius:20px 20px 0 0;padding:10px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.6),0 -2px 18px rgba(58,160,255,.18);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
   #home .hm-sheet.open{pointer-events:auto}
@@ -489,6 +493,8 @@
       let bd = false; rbar.addEventListener("pointerdown", e => { bd = true; rbar.setPointerCapture(e.pointerId); if (au.paused) au.play(); sk(e); });
       rbar.addEventListener("pointermove", e => bd && sk(e)); rbar.addEventListener("pointerup", () => bd = false);
     }
+    // lock the page behind open sheets
+    let locks = 0; const lockScroll = on => { locks = Math.max(0, locks + (on ? 1 : -1)); el.classList.toggle("hm-locked", locks > 0); document.documentElement.classList.toggle("hm-locked", locks > 0); };
     // phone: Follow opens a bottom sheet
     const arr = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
     const links = [...fol.querySelectorAll("a.hm-chip")].map(a => { let u = a.href; if (/youtube\.com/.test(u)) u += (u.includes("?") ? "&" : "?") + "sub_confirmation=1"; return `<a class="hm-stile" href="${u}" target="_blank" rel="noopener">${a.textContent}${arr}</a>`; }).join("");
@@ -497,8 +503,8 @@
     sh.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Follow Motel Smile"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-shead"><img src="img/smile-logo-96.webp" alt=""><div><b>Follow Motel Smile</b><span>@motelsmile everywhere</span></div></div><div class="hm-sgrid">${links}</div><div class="hm-sjoin"></div>${soon ? `<p class="hm-ssoon">${soon} coming soon</p>` : ""}</div>`;
     el.appendChild(sh);
     const join = fol.querySelector(".hm-join"), joinHome = join && join.parentNode, slot = sh.querySelector(".hm-sjoin"), pan = sh.querySelector(".hm-spanel");
-    const openS = () => { if (join) slot.appendChild(join); sh.classList.add("open"); sh.setAttribute("aria-hidden", "false"); rf.setAttribute("aria-expanded", "true"); };
-    const closeS = () => { sh.classList.remove("open"); sh.style.removeProperty("--dy"); sh.setAttribute("aria-hidden", "true"); rf.setAttribute("aria-expanded", "false"); setTimeout(() => { if (join && !sh.classList.contains("open")) joinHome.appendChild(join); }, 400); };
+    const openS = () => { if (sh.classList.contains("open")) return; lockScroll(true); if (join) slot.appendChild(join); sh.classList.add("open"); sh.setAttribute("aria-hidden", "false"); rf.setAttribute("aria-expanded", "true"); };
+    const closeS = () => { if (!sh.classList.contains("open")) return; lockScroll(false); sh.classList.remove("open"); sh.style.removeProperty("--dy"); sh.setAttribute("aria-hidden", "true"); rf.setAttribute("aria-expanded", "false"); setTimeout(() => { if (join && !sh.classList.contains("open")) joinHome.appendChild(join); }, 400); };
     rf.addEventListener("click", e => { e.stopPropagation(); phoneOnly() ? openS() : togF(); });
     sh.querySelector(".hm-sbg").addEventListener("click", closeS);
     sh.querySelector(".hm-sgrab").addEventListener("click", closeS);
@@ -515,8 +521,8 @@
       ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-bigp"><button class="hm-bigrec" aria-label="Play or pause"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span></button><small>Now playing</small><b>${esc(rt.firstChild.textContent.trim())}</b><div class="hm-rbar hm-bbar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><div class="hm-btimes"><span class="hm-bcur">0:00</span><span class="hm-bdur"></span></div><div class="hm-bctl"><button class="hm-bskip" data-s="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button><button class="hm-bplay" aria-label="Play"></button><button class="hm-bskip" data-s="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div></div><div class="hm-sbody"></div></div>`;
       el.appendChild(ps);
       const body = ps.querySelector(".hm-sbody"), crateHome = crate.parentNode, pp = ps.querySelector(".hm-spanel");
-      const openP = () => { body.appendChild(crate); ps.classList.add("open"); ps.setAttribute("aria-hidden", "false"); rt.setAttribute("aria-expanded", "true"); rec.classList.add("pl-open"); };
-      const closeP = () => { ps.classList.remove("open"); ps.style.removeProperty("--dy"); ps.setAttribute("aria-hidden", "true"); rt.setAttribute("aria-expanded", "false"); rec.classList.remove("pl-open"); setTimeout(() => { if (!ps.classList.contains("open")) crateHome.appendChild(crate); }, 400); };
+      const openP = () => { if (ps.classList.contains("open")) return; lockScroll(true); body.appendChild(crate); ps.classList.add("open"); ps.setAttribute("aria-hidden", "false"); rt.setAttribute("aria-expanded", "true"); rec.classList.add("pl-open"); };
+      const closeP = () => { if (!ps.classList.contains("open")) return; lockScroll(false); ps.classList.remove("open"); ps.style.removeProperty("--dy"); ps.setAttribute("aria-hidden", "true"); rt.setAttribute("aria-expanded", "false"); rec.classList.remove("pl-open"); setTimeout(() => { if (!ps.classList.contains("open")) crateHome.appendChild(crate); }, 400); };
       el._openP = openP;
       const bigrec = ps.querySelector(".hm-bigrec"), bplay = ps.querySelector(".hm-bplay"), bbar = ps.querySelector(".hm-bbar"), bfill = bbar.firstChild, bcur = ps.querySelector(".hm-bcur"), bdur = ps.querySelector(".hm-bdur");
       const pI = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>', zI = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
