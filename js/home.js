@@ -238,7 +238,7 @@
     #home .hm-mem figure:nth-child(1) img,#home .hm-mem figure:nth-child(3) img{transform:scale(1.05);transform-origin:50% 44.7%;transition:height 1.1s cubic-bezier(.65,0,.35,1),transform 1.1s cubic-bezier(.65,0,.35,1)}
     #home .hm-mem figure.on img{transform:none}
   }
-  #home .hm-rec{display:none}
+  #home .hm-rec,#home .hm-hfol{display:none}
   @media (max-width:760px){
     #home .hm-hbar{display:block}
     #home .hm-rec{display:flex;align-items:center;gap:18px}
@@ -254,9 +254,10 @@
     #home .hm-rtitle{all:unset;cursor:pointer;display:flex;align-items:center;gap:6px;font:600 19px Inter,sans-serif;color:#fff;white-space:nowrap;margin:3px 0 10px}
     #home .hm-rtitle svg{flex:none;color:#ff3d7f;transition:transform .35s}
     #home .hm-np.open~.hm-rec .hm-rtitle svg,#home .hm-rec.pl-open .hm-rtitle svg{transform:rotate(180deg)}
-    #home .hm-rfol{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:17px;border:1.5px solid rgba(58,160,255,.7);box-shadow:0 0 12px rgba(58,160,255,.25);font:600 13px Inter,sans-serif;color:#fff;white-space:nowrap}
-    #home .hm-rfol em{font-style:normal;color:#3aa0ff}
-    #home .hm-rec.fo-open .hm-rfol{background:rgba(58,160,255,.14)}
+    #home .hm-ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+    #home .hm-hfol{all:unset;cursor:pointer;display:inline-flex;align-items:center;flex:none;height:36px;padding:0 16px;margin-bottom:12px;border-radius:18px;border:1.5px solid rgba(58,160,255,.7);box-shadow:0 0 12px rgba(58,160,255,.25);font:600 14px Inter,sans-serif;color:#3aa0ff;white-space:nowrap}
+    #home .hm-hfol[aria-expanded=true]{background:rgba(58,160,255,.14)}
+    #home .hm-rtitle{margin-bottom:0}
     #home .hm-hbar>.hm-card{display:block;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0}
     #home .hm-hbar>.hm-card>.hm-row{display:none}
     #home .hm-hbar>.hm-card.open{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(14,14,18,.85);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px}
@@ -284,11 +285,11 @@
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
-      <h1>Motel Smile</h1>
+      <div class="hm-ttl"><h1>Motel Smile</h1><button class="hm-hfol" aria-expanded="false">Follow</button></div>
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
-          <div class="hm-rinfo"><small>Now playing</small><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button><button class="hm-rfol" aria-expanded="false"><em>Follow</em>@motelsmile</button></div>
+          <div class="hm-rinfo"><small>Now playing</small><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div>
         </div>
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
           <div class="hm-row">
@@ -400,7 +401,7 @@
   // phone: record player
   const rec = el.querySelector(".hm-rec");
   if (rec) {
-    const rb = rec.querySelector(".hm-recbtn"), badge = rec.querySelector(".hm-badge"), rt = rec.querySelector(".hm-rtitle"), rf = rec.querySelector(".hm-rfol");
+    const rb = rec.querySelector(".hm-recbtn"), badge = rec.querySelector(".hm-badge"), rt = rec.querySelector(".hm-rtitle"), rf = el.querySelector(".hm-hfol");
     const sync = () => { rec.classList.toggle("pl-open", np.classList.contains("open")); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", np.classList.contains("open")); rf.setAttribute("aria-expanded", fol.classList.contains("open")); };
     new MutationObserver(sync).observe(np, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(fol, { attributes: true, attributeFilter: ["class"] });
