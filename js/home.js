@@ -391,7 +391,7 @@
   mem && new IntersectionObserver(([en]) => { inView = en.isIntersecting; }, { root: el, threshold: 0.4 }).observe(mem);
   if (mem && matchMedia("(max-width:760px)").matches) setFocus(0);   // page opens on Pat
   mem && setInterval(() => {
-    if (!matchMedia("(max-width:760px)").matches || !inView || document.hidden || Date.now() - userAt < 12000) return;
+    if (!matchMedia("(max-width:760px)").matches || document.hidden || Date.now() - userAt < 12000) return;
     step = (step + 1) % 3;                    // Pat → Jordan → Jacob → back to Pat
     setFocus(step);
   }, 5000);
