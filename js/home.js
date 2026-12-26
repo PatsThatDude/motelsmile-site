@@ -264,13 +264,30 @@
     #home .hm-hbar>.hm-card>.hm-row{display:none}
     #home .hm-hbar>.hm-card.open{margin-top:16px;border:1.5px solid color-mix(in srgb,var(--c) 70%,transparent);background:rgba(14,14,18,.85);box-shadow:0 0 14px color-mix(in srgb,var(--c) 35%,transparent);border-radius:12px}
     #home .hm-hbar>.hm-card.open .hm-xpin{border-top:0}
-    #home .hm-hero{overflow:visible}
-    #home .hm-hbar>.hm-fol.open{position:absolute;z-index:30;right:24px;top:var(--pt,0);width:min(330px,calc(100% - 48px));margin:0;background:#0e0e12;box-shadow:0 14px 40px rgba(0,0,0,.65),0 0 14px rgba(58,160,255,.35);transform-origin:calc(100% - 34px) 0;animation:hmpop .2s cubic-bezier(.2,.8,.2,1)}
-    #home .hm-hbar>.hm-fol.open::before{content:"";position:absolute;top:-7px;right:28px;width:12px;height:12px;background:#0e0e12;border-left:1.5px solid rgba(58,160,255,.7);border-top:1.5px solid rgba(58,160,255,.7);transform:rotate(45deg)}
-    #home .hm-hbar>.hm-fol.open .hm-xp{transition:none}
   }
   @keyframes hmspin{to{transform:rotate(360deg)}}
-  @keyframes hmpop{from{opacity:0;transform:translateY(-6px) scale(.96)}to{opacity:1;transform:none}}
+  #home .hm-sheet{position:fixed;inset:0;z-index:200;pointer-events:none}
+  #home .hm-sbg{position:absolute;inset:0;background:rgba(0,0,0,.6);opacity:0;transition:opacity .3s}
+  #home .hm-spanel{position:absolute;left:0;right:0;bottom:0;box-sizing:border-box;background:#0e0e12;border-top:1.5px solid rgba(58,160,255,.7);border-radius:20px 20px 0 0;padding:10px 24px calc(26px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.6),0 -2px 18px rgba(58,160,255,.18);transform:translateY(105%);transition:transform .38s cubic-bezier(.2,.8,.2,1)}
+  #home .hm-sheet.open{pointer-events:auto}
+  #home .hm-sheet.open .hm-sbg{opacity:1}
+  #home .hm-sheet.open .hm-spanel{transform:translateY(var(--dy,0))}
+  #home .hm-sheet.drag .hm-spanel{transition:none}
+  #home .hm-sgrab{all:unset;display:block;width:40px;height:4px;border-radius:2px;background:#3a3a43;margin:2px auto 18px;cursor:pointer}
+  #home .hm-shead{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+  #home .hm-shead img{width:44px;height:44px}
+  #home .hm-shead b{display:block;font:800 19px Inter,sans-serif;color:#fff}
+  #home .hm-shead span{display:block;font:13px Inter,sans-serif;color:#8b8b95;margin-top:2px}
+  #home .hm-sgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #home .hm-stile{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 14px;border-radius:12px;background:#17171c;border:1px solid #26262d;font:600 15px Inter,sans-serif;color:#fff;text-decoration:none}
+  #home .hm-stile:active{background:#1f1f26;border-color:rgba(58,160,255,.6)}
+  #home .hm-stile svg{color:#7b7b86}
+  #home .hm-sheet .hm-join{margin-top:16px}
+  #home .hm-sheet .hm-join span{display:none}
+  #home .hm-sheet .hm-join form{max-width:none}
+  #home .hm-sheet .hm-join input[type=email]{min-width:0;padding:12px 16px;font-size:15px}
+  #home .hm-sheet .hm-join .hm-btn{padding:12px 20px;font-size:14px}
+  #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
   @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:9px}#home .hm-hfol b{font-size:13px}#home .hm-hfol small{font-size:9px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
@@ -409,7 +426,7 @@
   const rec = el.querySelector(".hm-rec");
   if (rec) {
     const rb = rec.querySelector(".hm-recbtn"), badge = rec.querySelector(".hm-badge"), rt = rec.querySelector(".hm-rtitle"), rf = el.querySelector(".hm-hfol");
-    const sync = () => { rec.classList.toggle("pl-open", np.classList.contains("open")); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", np.classList.contains("open")); rf.setAttribute("aria-expanded", fol.classList.contains("open")); };
+    const sync = () => { rec.classList.toggle("pl-open", np.classList.contains("open")); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", np.classList.contains("open")); };
     new MutationObserver(sync).observe(np, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(fol, { attributes: true, attributeFilter: ["class"] });
     rb.addEventListener("click", () => { if (au) au.paused ? au.play() : au.pause(); });
@@ -419,8 +436,24 @@
       au.addEventListener("pause", () => { rec.classList.remove("playing"); badge.innerHTML = pI; rb.setAttribute("aria-label", "Play Don't Mind It"); });
     }
     rt.addEventListener("click", () => setX(!np.classList.contains("open")));
-    rf.addEventListener("click", e => { e.stopPropagation(); if (!fol.classList.contains("open") && phoneOnly()) { const w = rf.closest(".hm-wrap").getBoundingClientRect(); fol.style.setProperty("--pt", (rf.getBoundingClientRect().bottom - w.top + 14) + "px"); } togF(); });
-    document.addEventListener("click", e => { if (phoneOnly() && fol.classList.contains("open") && !fol.contains(e.target)) togF(); });
+    // phone: Follow opens a bottom sheet
+    const arr = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+    const links = [...fol.querySelectorAll("a.hm-chip")].map(a => { let u = a.href; if (/youtube\.com/.test(u)) u += (u.includes("?") ? "&" : "?") + "sub_confirmation=1"; return `<a class="hm-stile" href="${u}" target="_blank" rel="noopener">${a.textContent}${arr}</a>`; }).join("");
+    const soon = [...fol.querySelectorAll(".hm-soon")].map(x => x.textContent.replace(" · soon", "")).join(", ");
+    const sh = document.createElement("div"); sh.className = "hm-sheet"; sh.setAttribute("aria-hidden", "true");
+    sh.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Follow Motel Smile"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-shead"><img src="img/smile-logo-96.webp" alt=""><div><b>Follow Motel Smile</b><span>@motelsmile everywhere</span></div></div><div class="hm-sgrid">${links}</div><div class="hm-sjoin"></div>${soon ? `<p class="hm-ssoon">${soon} coming soon</p>` : ""}</div>`;
+    el.appendChild(sh);
+    const join = fol.querySelector(".hm-join"), joinHome = join && join.parentNode, slot = sh.querySelector(".hm-sjoin"), pan = sh.querySelector(".hm-spanel");
+    const openS = () => { if (join) slot.appendChild(join); sh.classList.add("open"); sh.setAttribute("aria-hidden", "false"); rf.setAttribute("aria-expanded", "true"); };
+    const closeS = () => { sh.classList.remove("open"); sh.style.removeProperty("--dy"); sh.setAttribute("aria-hidden", "true"); rf.setAttribute("aria-expanded", "false"); setTimeout(() => { if (join && !sh.classList.contains("open")) joinHome.appendChild(join); }, 400); };
+    rf.addEventListener("click", e => { e.stopPropagation(); phoneOnly() ? openS() : togF(); });
+    sh.querySelector(".hm-sbg").addEventListener("click", closeS);
+    sh.querySelector(".hm-sgrab").addEventListener("click", closeS);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && sh.classList.contains("open")) closeS(); });
+    let y0 = null;
+    pan.addEventListener("touchstart", e => { if (e.target.closest("input,button,a")) return; y0 = e.touches[0].clientY; sh.classList.add("drag"); }, { passive: true });
+    pan.addEventListener("touchmove", e => { if (y0 == null) return; sh.style.setProperty("--dy", Math.max(0, e.touches[0].clientY - y0) + "px"); }, { passive: true });
+    pan.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; sh.classList.remove("drag"); d > 80 ? closeS() : sh.style.removeProperty("--dy"); });
   }
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
