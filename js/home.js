@@ -311,6 +311,11 @@
   #home .hm-sheet .hm-join form{max-width:none}
   #home .hm-sheet .hm-join input[type=email]{min-width:0;padding:12px 16px;font-size:15px}
   #home .hm-sheet .hm-join .hm-btn{padding:12px 20px;font-size:14px}
+  #home .hm-sheet.hm-pink .hm-spanel{border-top-color:rgba(255,61,127,.7);box-shadow:0 -10px 40px rgba(0,0,0,.6),0 -2px 18px rgba(255,61,127,.2);max-height:82vh;overflow-y:auto;padding-left:20px;padding-right:20px}
+  #home .hm-pink .hm-smini{flex:none;width:46px;height:46px;border-radius:50%;background:repeating-radial-gradient(circle,#0d0d10 0 1.5px,#1d1d24 1.5px 3px);border:1.5px solid rgba(255,61,127,.7);display:grid;place-items:center}
+  #home .hm-pink .hm-smini span{width:20px;height:20px;border-radius:50%;background:#ff3d7f;display:grid;place-items:center}
+  #home .hm-pink .hm-smini img{width:17px;height:17px}
+  #home .hm-pink .hm-crate>small{display:none}
   #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
   @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:10px;row-gap:16px}#home .hm-recbtn{width:72px;height:72px}#home .hm-disc span{width:32px;height:32px}#home .hm-disc img{width:28px;height:28px}#home .hm-badge{width:26px;height:26px}#home .hm-rtitle{font-size:14px;gap:4px}#home .hm-rinfo small{font-size:9px;letter-spacing:.12em}#home .hm-uslv{width:72px;height:72px;padding:6px 7px}#home .hm-rtimes{width:72px;font-size:10px}#home .hm-rprog{gap:10px}#home .hm-uslv b{font-size:10px}#home .hm-uslv small,#home .hm-uslv em{font-size:7px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-crow{grid-template-columns:repeat(3,minmax(0,1fr))}#home .hm-ttl{gap:4px}}
 `;
@@ -421,7 +426,7 @@
 
   const np = el.querySelector(".hm-np"), xb = el.querySelector(".hm-xbtn");
   const phoneOnly = () => matchMedia("(max-width:760px)").matches;
-  const setX = o => { if (o && phoneOnly()) { const f = el.querySelector(".hm-fol"); f && f.classList.contains("open") && f.querySelector(".hm-row").click(); } np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
+  const setX = o => { if (o && phoneOnly() && el._openP) { el._openP(); return; } if (o && phoneOnly()) { const f = el.querySelector(".hm-fol"); f && f.classList.contains("open") && f.querySelector(".hm-row").click(); } np.classList.toggle("open", o); xb.setAttribute("aria-expanded", o); xb.setAttribute("aria-label", o ? "Close player" : "Open player"); };
   xb.addEventListener("click", () => setX(!np.classList.contains("open")));
   np.querySelector(".hm-row").addEventListener("click", e => { if (!e.target.closest("button,.hm-bar,a")) setX(!np.classList.contains("open")); });
   // phone: tap a band strip to reveal the whole photo, tap again to go back
@@ -450,7 +455,7 @@
   const rec = el.querySelector(".hm-rec");
   if (rec) {
     const rb = rec.querySelector(".hm-recbtn"), badge = rec.querySelector(".hm-badge"), rt = rec.querySelector(".hm-rtitle"), rf = el.querySelector(".hm-hfol");
-    const sync = () => { rec.classList.toggle("pl-open", np.classList.contains("open")); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", np.classList.contains("open")); };
+    const sync = () => { const po = np.classList.contains("open") || !!el.querySelector(".hm-pink.open"); rec.classList.toggle("pl-open", po); rec.classList.toggle("fo-open", fol.classList.contains("open")); rt.setAttribute("aria-expanded", po); };
     new MutationObserver(sync).observe(np, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(sync).observe(fol, { attributes: true, attributeFilter: ["class"] });
     rb.addEventListener("click", () => { if (au) au.paused ? au.play() : au.pause(); });
@@ -487,6 +492,24 @@
     pan.addEventListener("touchstart", e => { if (e.target.closest("input,button,a")) return; y0 = e.touches[0].clientY; sh.classList.add("drag"); }, { passive: true });
     pan.addEventListener("touchmove", e => { if (y0 == null) return; sh.style.setProperty("--dy", Math.max(0, e.touches[0].clientY - y0) + "px"); }, { passive: true });
     pan.addEventListener("touchend", e => { if (y0 == null) return; const d = e.changedTouches[0].clientY - y0; y0 = null; sh.classList.remove("drag"); d > 80 ? closeS() : sh.style.removeProperty("--dy"); });
+    // phone: player's expanded view as a pink bottom sheet
+    const crate = np.querySelector(".hm-crate");
+    if (crate) {
+      const n = np.querySelectorAll(".hm-slv").length;
+      const ps = document.createElement("div"); ps.className = "hm-sheet hm-pink"; ps.setAttribute("aria-hidden", "true");
+      ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-shead"><span class="hm-smini"><span><img src="img/smile-logo-96.webp" alt=""></span></span><div><b>Coming soon</b><span>${n} new Motel Smile songs</span></div></div><div class="hm-sbody"></div></div>`;
+      el.appendChild(ps);
+      const body = ps.querySelector(".hm-sbody"), crateHome = crate.parentNode, pp = ps.querySelector(".hm-spanel");
+      const openP = () => { body.appendChild(crate); ps.classList.add("open"); ps.setAttribute("aria-hidden", "false"); rt.setAttribute("aria-expanded", "true"); rec.classList.add("pl-open"); };
+      const closeP = () => { ps.classList.remove("open"); ps.style.removeProperty("--dy"); ps.setAttribute("aria-hidden", "true"); rt.setAttribute("aria-expanded", "false"); rec.classList.remove("pl-open"); setTimeout(() => { if (!ps.classList.contains("open")) crateHome.appendChild(crate); }, 400); };
+      el._openP = openP;
+      ps.querySelector(".hm-sbg").addEventListener("click", closeP); ps.querySelector(".hm-sgrab").addEventListener("click", closeP);
+      document.addEventListener("keydown", e => { if (e.key === "Escape" && ps.classList.contains("open")) closeP(); });
+      let py = null;
+      pp.addEventListener("touchstart", e => { if (pp.scrollTop > 0) return; py = e.touches[0].clientY; ps.classList.add("drag"); }, { passive: true });
+      pp.addEventListener("touchmove", e => { if (py == null) return; ps.style.setProperty("--dy", Math.max(0, e.touches[0].clientY - py) + "px"); }, { passive: true });
+      pp.addEventListener("touchend", e => { if (py == null) return; const d = e.changedTouches[0].clientY - py; py = null; ps.classList.remove("drag"); d > 80 ? closeP() : ps.style.removeProperty("--dy"); });
+    }
   }
   frow.addEventListener("click", togF); frow.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); togF(); } });
 
