@@ -255,8 +255,10 @@
     #home .hm-rtitle svg{flex:none;color:#ff3d7f;transition:transform .35s}
     #home .hm-np.open~.hm-rec .hm-rtitle svg,#home .hm-rec.pl-open .hm-rtitle svg{transform:rotate(180deg)}
     #home .hm-ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-    #home .hm-hfol{all:unset;cursor:pointer;display:inline-flex;align-items:center;flex:none;height:36px;padding:0 16px;margin-bottom:12px;border-radius:18px;border:1.5px solid rgba(58,160,255,.7);box-shadow:0 0 12px rgba(58,160,255,.25);font:600 14px Inter,sans-serif;color:#3aa0ff;white-space:nowrap}
-    #home .hm-hfol[aria-expanded=true]{background:rgba(58,160,255,.14)}
+    #home .hm-hfol{all:unset;cursor:pointer;display:block;flex:none;text-align:right;margin-bottom:3.5px;padding-left:12px;border-left:2px solid #3aa0ff;white-space:nowrap}
+    #home .hm-hfol small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3aa0ff}
+    #home .hm-hfol b{display:block;font:600 15px Inter,sans-serif;color:#fff;margin-top:3px}
+    #home .hm-hfol[aria-expanded=true] b{color:#3aa0ff}
     #home .hm-rtitle{margin-bottom:0}
     #home .hm-hbar>.hm-card{display:block;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0}
     #home .hm-hbar>.hm-card>.hm-row{display:none}
@@ -285,7 +287,7 @@
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
-      <div class="hm-ttl"><h1>Motel Smile</h1><button class="hm-hfol" aria-expanded="false">Follow</button></div>
+      <div class="hm-ttl"><h1>Motel Smile</h1><button class="hm-hfol" aria-expanded="false"><small>Follow</small><b>@motelsmile</b></button></div>
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
