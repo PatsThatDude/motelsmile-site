@@ -266,7 +266,7 @@
     #home .hm-hbar>.hm-card.open .hm-xpin{border-top:0}
   }
   @keyframes hmspin{to{transform:rotate(360deg)}}
-  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}}
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:9px}#home .hm-hfol b{font-size:13px}#home .hm-hfol small{font-size:9px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
