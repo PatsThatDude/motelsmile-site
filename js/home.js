@@ -361,12 +361,12 @@
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
-          <div class="hm-rinfo"><small>Now playing</small><div class="hm-rtop2"><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div></div>${(() => { const n = records.find(r => r.soon); return n ? `<button class="hm-unext" aria-label="Up next: ${esc(n.title)}, coming soon"><span class="hm-uslv"><small>Up next</small><b>${esc(n.title)}</b><em>Soon</em></span></button>` : ""; })()}<div class="hm-rprog"><div class="hm-rbar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-rtimes"><span class="hm-rcur">0:00</span> / <span class="hm-rdur"></span></span></div>
+          <div class="hm-rinfo"><small>Now playing</small><div class="hm-rtop2"><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div></div>${(() => { const n = records.find(r => r.soon); return n ? `<button class="hm-unext" aria-label="Up next: ${esc(n.title)}, coming soon"><span class="hm-uslv"><small>Up next</small><b>${esc(n.title)}</b><em>Soon</em></span></button>` : ""; })()}<div class="hm-rprog"><div class="hm-rbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00" tabindex="0"><i></i></div><span class="hm-rtimes"><span class="hm-rcur">0:00</span> / <span class="hm-rdur"></span></span></div>
         </div>
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
           <div class="hm-row">
             <div class="hm-cl"><small>Now playing</small><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b></div>
-            ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
+            ${featRec.audio ? `<button class="hm-pp" aria-label="Play">${play}</button><div class="hm-bar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00" tabindex="0"><i></i></div><span class="hm-time">0:00 / ${esc(feat.length || "0:00")}</span><audio preload="none" src="${esc(featRec.audio)}"></audio>` : ""}
             <button class="hm-xbtn" aria-expanded="false" aria-label="Open player"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></svg></button>
           </div>
           <div class="hm-xp"><div class="hm-xpin">
@@ -376,8 +376,8 @@
             </div>
             <div class="hm-side">
               <button class="hm-main" aria-label="Play ${esc(feat.title || "Don't Mind It")}"><span class="hm-eq" aria-hidden="true"><i></i><i></i><i></i></span><b>${esc(feat.title || featRec.title || "Don't Mind It")}</b><span class="hm-tl">Single · ${esc(feat.status || "Out now")} · ${esc(feat.length || "")}</span></button>
-              <div class="hm-wave" role="slider" aria-label="Seek" tabindex="0"><canvas></canvas></div>
-              ${(() => { const soon = records.filter(r => r.soon); if (!soon.length) return ""; return `<div class="hm-crate"><small>Coming soon <em>${soon.length} songs<i class="hm-swipe"> · swipe</i></em></small><div class="hm-crow">${soon.map((r, i) => `<div class="hm-slv" style="--r:${((i * 37) % 7) - 3}deg;--h:${(i * 47) % 360}"><b>${esc(r.title)}</b><span>Coming soon</span></div>`).join("")}</div></div>`; })()}
+              <div class="hm-wave" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00" tabindex="0"><canvas></canvas></div>
+              ${(() => { const soon = records.filter(r => r.soon); if (!soon.length) return ""; return `<div class="hm-crate"><small>Coming soon <em>${soon.length} songs<i class="hm-swipe"> · swipe</i></em></small><div class="hm-crow" tabindex="0" aria-label="Coming soon songs">${soon.map((r, i) => `<div class="hm-slv" style="--r:${((i * 37) % 7) - 3}deg;--h:${(i * 47) % 360}"><b>${esc(r.title)}</b><span>Coming soon</span></div>`).join("")}</div></div>`; })()}
             </div>
           </div></div>
         </div>
@@ -486,8 +486,10 @@
     rt.addEventListener("click", () => setX(!np.classList.contains("open")));
     const rcur = rec.querySelector(".hm-rcur"), rdur = rec.querySelector(".hm-rdur"), rbar = rec.querySelector(".hm-rbar"), rfill = rbar.firstChild, mm = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
     rec.querySelector(".hm-unext")?.addEventListener("click", () => setX(true));
+    const aria = b => { const v = au && au.duration ? Math.round(au.currentTime / au.duration * 100) : 0; b.setAttribute("aria-valuenow", v); b.setAttribute("aria-valuetext", mm(au ? au.currentTime || 0 : 0) + (au && isFinite(au.duration) ? " of " + mm(au.duration) : "")); };
+    el._aria = aria;
     if (au) {
-      const up = () => { rcur.textContent = mm(au.currentTime || 0); rdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; rfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; };
+      const up = () => { rcur.textContent = mm(au.currentTime || 0); rdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; rfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; aria(rbar); };
       ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, up)); up();
       const sk = e => { const r = rbar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (!au.duration) { au.addEventListener("loadedmetadata", () => { au.currentTime = f * au.duration; }, { once: true }); return; } au.currentTime = f * au.duration; up(); };
       let bd = false; rbar.addEventListener("pointerdown", e => { bd = true; rbar.setPointerCapture(e.pointerId); if (au.paused) au.play(); sk(e); });
@@ -518,7 +520,7 @@
     if (crate) {
       const n = np.querySelectorAll(".hm-slv").length;
       const ps = document.createElement("div"); ps.className = "hm-sheet hm-pink"; ps.setAttribute("aria-hidden", "true");
-      ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-bigp"><button class="hm-bigrec" aria-label="Play or pause"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span></button><small>Now playing</small><b>${esc(rt.firstChild.textContent.trim())}</b><div class="hm-rbar hm-bbar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><div class="hm-btimes"><span class="hm-bcur">0:00</span><span class="hm-bdur"></span></div><div class="hm-bctl"><button class="hm-bskip" data-s="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button><button class="hm-bplay" aria-label="Play"></button><button class="hm-bskip" data-s="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div></div><div class="hm-sbody"></div></div>`;
+      ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-bigp"><button class="hm-bigrec" aria-label="Play or pause"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span></button><small>Now playing</small><b>${esc(rt.firstChild.textContent.trim())}</b><div class="hm-rbar hm-bbar" role="slider" aria-label="Seek" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-valuetext="0:00" tabindex="0"><i></i></div><div class="hm-btimes"><span class="hm-bcur">0:00</span><span class="hm-bdur"></span></div><div class="hm-bctl"><button class="hm-bskip" data-s="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button><button class="hm-bplay" aria-label="Play"></button><button class="hm-bskip" data-s="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div></div><div class="hm-sbody"></div></div>`;
       el.appendChild(ps);
       const body = ps.querySelector(".hm-sbody"), crateHome = crate.parentNode, pp = ps.querySelector(".hm-spanel");
       const openP = () => { if (ps.classList.contains("open")) return; lockScroll(true); body.appendChild(crate); ps.classList.add("open"); ps.setAttribute("aria-hidden", "false"); rt.setAttribute("aria-expanded", "true"); rec.classList.add("pl-open"); };
@@ -530,7 +532,7 @@
       bigrec.addEventListener("click", tog); bplay.addEventListener("click", tog);
       ps.querySelectorAll(".hm-bskip").forEach(b => b.addEventListener("click", () => { if (!au || !au.duration) return; au.currentTime = Math.max(0, Math.min(au.duration - 0.5, au.currentTime + +b.dataset.s)); }));
       if (au) {
-        const bu = () => { bcur.textContent = mm(au.currentTime || 0); bdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; bfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; };
+        const bu = () => { bcur.textContent = mm(au.currentTime || 0); bdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; bfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; aria(bbar); };
         const bs = () => { const on = !au.paused; ps.classList.toggle("playing", on); bplay.innerHTML = on ? zI : pI; bplay.setAttribute("aria-label", on ? "Pause" : "Play"); };
         ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, bu)); au.addEventListener("play", bs); au.addEventListener("pause", bs); bu(); bs();
         const sk = e => { const r = bbar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (!au.duration) { au.addEventListener("loadedmetadata", () => { au.currentTime = f * au.duration; }, { once: true }); return; } au.currentTime = f * au.duration; bu(); };
@@ -558,6 +560,7 @@
       const n = peaks.length || 1, bw = w / n, prog = au.duration ? au.currentTime / au.duration : 0;
       for (let i = 0; i < n; i++) { const v = Math.max(.06, peaks[i] || 0), bh = v * h * .92, x = i * bw; g.fillStyle = i / n < prog ? "#ff3d7f" : "#3a3a44"; g.fillRect(x + bw * .18, (h - bh) / 2, Math.max(1, bw * .64), bh); }
       if (prog) { g.fillStyle = "#fff"; g.fillRect(prog * w - 1, 0, 2, h); }
+      wave.setAttribute("aria-valuenow", Math.round(prog * 100));
     }
     au.addEventListener("timeupdate", draw); addEventListener("resize", draw);
     new MutationObserver(() => setTimeout(draw, 420)).observe(np2, { attributes: true, attributeFilter: ["class"] });
