@@ -316,6 +316,21 @@
   #home .hm-pink .hm-smini span{width:20px;height:20px;border-radius:50%;background:#ff3d7f;display:grid;place-items:center}
   #home .hm-pink .hm-smini img{width:17px;height:17px}
   #home .hm-pink .hm-crate>small{display:none}
+  #home .hm-bigp{display:flex;flex-direction:column;align-items:center;padding:4px 0 22px;margin-bottom:18px;border-bottom:1px solid #1f1f25}
+  #home .hm-bigrec{all:unset;cursor:pointer;position:relative;width:min(190px,52vw);aspect-ratio:1}
+  #home .hm-bigrec .hm-disc{box-shadow:0 0 30px rgba(255,61,127,.3)}
+  #home .hm-bigrec .hm-disc span{width:42%;height:42%}
+  #home .hm-bigrec .hm-disc img{width:86%;height:86%}
+  #home .hm-pink.playing .hm-disc{animation-play-state:running}
+  #home .hm-bigp small{font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#ff3d7f;margin-top:18px}
+  #home .hm-bigp b{font:800 24px Inter,sans-serif;color:#fff;margin:4px 0 12px}
+  #home .hm-bbar{width:100%;flex:none}
+  #home .hm-btimes{width:100%;display:flex;justify-content:space-between;font:500 11px Inter,sans-serif;color:#8b8b95;font-variant-numeric:tabular-nums;margin-top:2px}
+  #home .hm-bctl{display:flex;align-items:center;gap:36px;margin-top:8px}
+  #home .hm-bskip{all:unset;cursor:pointer;width:40px;height:40px;display:grid;place-items:center;color:#8b8b95}
+  #home .hm-bskip svg{width:22px;height:22px}
+  #home .hm-bplay{all:unset;cursor:pointer;width:62px;height:62px;border-radius:50%;background:#ff3d7f;color:#fff;display:grid;place-items:center;box-shadow:0 0 18px rgba(255,61,127,.45)}
+  #home .hm-bplay svg{width:22px;height:22px}
   #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
   @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:10px;row-gap:16px}#home .hm-recbtn{width:72px;height:72px}#home .hm-disc span{width:32px;height:32px}#home .hm-disc img{width:28px;height:28px}#home .hm-badge{width:26px;height:26px}#home .hm-rtitle{font-size:14px;gap:4px}#home .hm-rinfo small{font-size:9px;letter-spacing:.12em}#home .hm-uslv{width:72px;height:72px;padding:6px 7px}#home .hm-rtimes{width:72px;font-size:10px}#home .hm-rprog{gap:10px}#home .hm-uslv b{font-size:10px}#home .hm-uslv small,#home .hm-uslv em{font-size:7px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-crow{grid-template-columns:repeat(3,minmax(0,1fr))}#home .hm-ttl{gap:4px}}
 `;
@@ -497,16 +512,29 @@
     if (crate) {
       const n = np.querySelectorAll(".hm-slv").length;
       const ps = document.createElement("div"); ps.className = "hm-sheet hm-pink"; ps.setAttribute("aria-hidden", "true");
-      ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-shead"><span class="hm-smini"><span><img src="img/smile-logo-96.webp" alt=""></span></span><div><b>Coming soon</b><span>${n} new Motel Smile songs</span></div></div><div class="hm-sbody"></div></div>`;
+      ps.innerHTML = `<div class="hm-sbg"></div><div class="hm-spanel" role="dialog" aria-label="Coming soon"><button class="hm-sgrab" aria-label="Close"></button><div class="hm-bigp"><button class="hm-bigrec" aria-label="Play or pause"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span></button><small>Now playing</small><b>${esc(rt.firstChild.textContent.trim())}</b><div class="hm-rbar hm-bbar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><div class="hm-btimes"><span class="hm-bcur">0:00</span><span class="hm-bdur"></span></div><div class="hm-bctl"><button class="hm-bskip" data-s="-15" aria-label="Back 15 seconds"><svg viewBox="0 0 24 24"><path d="M11 6v12l-8-6zM20 6v12l-8-6z" fill="currentColor"/></svg></button><button class="hm-bplay" aria-label="Play"></button><button class="hm-bskip" data-s="15" aria-label="Forward 15 seconds"><svg viewBox="0 0 24 24"><path d="M13 6v12l8-6zM4 6v12l8-6z" fill="currentColor"/></svg></button></div></div><div class="hm-sbody"></div></div>`;
       el.appendChild(ps);
       const body = ps.querySelector(".hm-sbody"), crateHome = crate.parentNode, pp = ps.querySelector(".hm-spanel");
       const openP = () => { body.appendChild(crate); ps.classList.add("open"); ps.setAttribute("aria-hidden", "false"); rt.setAttribute("aria-expanded", "true"); rec.classList.add("pl-open"); };
       const closeP = () => { ps.classList.remove("open"); ps.style.removeProperty("--dy"); ps.setAttribute("aria-hidden", "true"); rt.setAttribute("aria-expanded", "false"); rec.classList.remove("pl-open"); setTimeout(() => { if (!ps.classList.contains("open")) crateHome.appendChild(crate); }, 400); };
       el._openP = openP;
+      const bigrec = ps.querySelector(".hm-bigrec"), bplay = ps.querySelector(".hm-bplay"), bbar = ps.querySelector(".hm-bbar"), bfill = bbar.firstChild, bcur = ps.querySelector(".hm-bcur"), bdur = ps.querySelector(".hm-bdur");
+      const pI = '<svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z" fill="currentColor"/></svg>', zI = '<svg viewBox="0 0 24 24"><path d="M6 4h4v16H6zM14 4h4v16h-4z" fill="currentColor"/></svg>';
+      const tog = () => { if (au) au.paused ? au.play() : au.pause(); };
+      bigrec.addEventListener("click", tog); bplay.addEventListener("click", tog);
+      ps.querySelectorAll(".hm-bskip").forEach(b => b.addEventListener("click", () => { if (!au || !au.duration) return; au.currentTime = Math.max(0, Math.min(au.duration - 0.5, au.currentTime + +b.dataset.s)); }));
+      if (au) {
+        const bu = () => { bcur.textContent = mm(au.currentTime || 0); bdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; bfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; };
+        const bs = () => { const on = !au.paused; ps.classList.toggle("playing", on); bplay.innerHTML = on ? zI : pI; bplay.setAttribute("aria-label", on ? "Pause" : "Play"); };
+        ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, bu)); au.addEventListener("play", bs); au.addEventListener("pause", bs); bu(); bs();
+        const sk = e => { const r = bbar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (!au.duration) { au.addEventListener("loadedmetadata", () => { au.currentTime = f * au.duration; }, { once: true }); return; } au.currentTime = f * au.duration; bu(); };
+        let bd = false; bbar.addEventListener("pointerdown", e => { e.stopPropagation(); bd = true; bbar.setPointerCapture(e.pointerId); if (au.paused) au.play(); sk(e); });
+        bbar.addEventListener("pointermove", e => bd && sk(e)); bbar.addEventListener("pointerup", () => bd = false);
+      }
       ps.querySelector(".hm-sbg").addEventListener("click", closeP); ps.querySelector(".hm-sgrab").addEventListener("click", closeP);
       document.addEventListener("keydown", e => { if (e.key === "Escape" && ps.classList.contains("open")) closeP(); });
       let py = null;
-      pp.addEventListener("touchstart", e => { if (pp.scrollTop > 0) return; py = e.touches[0].clientY; ps.classList.add("drag"); }, { passive: true });
+      pp.addEventListener("touchstart", e => { if (pp.scrollTop > 0 || e.target.closest("button,.hm-rbar")) return; py = e.touches[0].clientY; ps.classList.add("drag"); }, { passive: true });
       pp.addEventListener("touchmove", e => { if (py == null) return; ps.style.setProperty("--dy", Math.max(0, e.touches[0].clientY - py) + "px"); }, { passive: true });
       pp.addEventListener("touchend", e => { if (py == null) return; const d = e.changedTouches[0].clientY - py; py = null; ps.classList.remove("drag"); d > 80 ? closeP() : ps.style.removeProperty("--dy"); });
     }
