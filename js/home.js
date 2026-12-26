@@ -262,12 +262,19 @@
     #home .hm-hfol[aria-expanded=true] b{color:#3aa0ff}
     #home .hm-rtitle{margin-bottom:0}
     #home .hm-rinfo{flex:1}
-    #home .hm-rinfo small{display:flex;justify-content:space-between;align-items:baseline}
-    #home .hm-rtime{font:500 11px Inter,sans-serif;letter-spacing:0;text-transform:none;color:#8b8b95;font-variant-numeric:tabular-nums;white-space:nowrap}
-    #home .hm-rwave .hm-wave{height:38px;margin-top:10px}
-    #home .hm-recbtn{width:104px;height:104px}
-    #home .hm-disc span{width:44px;height:44px}#home .hm-disc img{width:38px;height:38px}
-    #home .hm-np .hm-deck,#home .hm-np .hm-main{display:none}
+    #home .hm-rec{flex-wrap:wrap;gap:14px;row-gap:18px}
+    #home .hm-rtitle{font-size:17px}
+    #home .hm-unext{all:unset;cursor:pointer;flex:none;display:flex;flex-direction:column;gap:6px}
+    #home .hm-unext small{font:600 9px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#7a7a85}
+    #home .hm-uslv{width:76px;height:76px;border-radius:6px;box-sizing:border-box;padding:7px;display:flex;align-items:flex-end;background:linear-gradient(150deg,hsl(10 55% 28%),#121216 80%);border:1px solid rgba(255,255,255,.08);box-shadow:0 4px 14px rgba(0,0,0,.5)}
+    #home .hm-uslv b{font:700 11px/1.15 Inter,sans-serif;color:#fff}
+    #home .hm-unext em{font:600 9px Inter,sans-serif;font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:#ffb23d}
+    #home .hm-rprog{flex:1 1 100%;display:flex;align-items:center;gap:12px}
+    #home .hm-rbar{flex:1;height:22px;display:flex;align-items:center;cursor:pointer;touch-action:none;position:relative}
+    #home .hm-rbar:before{content:"";position:absolute;left:0;right:0;height:4px;border-radius:2px;background:#2c2c34}
+    #home .hm-rbar i{position:relative;height:4px;border-radius:2px;background:#ff3d7f;width:0;box-shadow:0 0 8px rgba(255,61,127,.5)}
+    #home .hm-rcur,#home .hm-rdur{font:500 11px Inter,sans-serif;color:#8b8b95;font-variant-numeric:tabular-nums}
+    #home .hm-np .hm-deck,#home .hm-np .hm-main,#home .hm-np .hm-wave{display:none}
     #home .hm-np .hm-side{gap:0}
     #home .hm-crate .hm-swipe{display:none}
     #home .hm-crow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px 8px;overflow:visible;padding:4px 0 2px}
@@ -304,7 +311,7 @@
   #home .hm-sheet .hm-join input[type=email]{min-width:0;padding:12px 16px;font-size:15px}
   #home .hm-sheet .hm-join .hm-btn{padding:12px 20px;font-size:14px}
   #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
-  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:88px;height:88px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-crow{grid-template-columns:repeat(3,minmax(0,1fr))}#home .hm-ttl{gap:4px}}
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:10px;row-gap:16px}#home .hm-recbtn{width:72px;height:72px}#home .hm-disc span{width:32px;height:32px}#home .hm-disc img{width:28px;height:28px}#home .hm-badge{width:26px;height:26px}#home .hm-rtitle{font-size:14px;gap:4px}#home .hm-rinfo small{font-size:9px;letter-spacing:.12em}#home .hm-uslv{width:62px;height:62px}#home .hm-uslv b{font-size:10px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-crow{grid-template-columns:repeat(3,minmax(0,1fr))}#home .hm-ttl{gap:4px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -329,7 +336,7 @@
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
-          <div class="hm-rinfo"><small>Now playing<span class="hm-rtime">0:00</span></small><div class="hm-rtop2"><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div><div class="hm-rwave"></div></div>
+          <div class="hm-rinfo"><small>Now playing</small><div class="hm-rtop2"><button class="hm-rtitle" aria-expanded="false">Don't Mind It<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg></button></div></div>${(() => { const n = records.find(r => r.soon); return n ? `<button class="hm-unext" aria-label="Up next: ${esc(n.title)}, coming soon"><small>Up next</small><span class="hm-uslv"><b>${esc(n.title)}</b></span><em>Soon</em></button>` : ""; })()}<div class="hm-rprog"><div class="hm-rbar" role="slider" aria-label="Seek" tabindex="0"><i></i></div><span class="hm-rcur">0:00</span><span class="hm-rdur"></span></div>
         </div>
         <div class="hm-card hm-np" id="h-music" style="--c:#ff3d7f">
           <div class="hm-row">
@@ -452,9 +459,15 @@
       au.addEventListener("pause", () => { rec.classList.remove("playing"); badge.innerHTML = pI; rb.setAttribute("aria-label", "Play Don't Mind It"); });
     }
     rt.addEventListener("click", () => setX(!np.classList.contains("open")));
-    const wv = el.querySelector(".hm-wave"); if (wv && phoneOnly()) rec.querySelector(".hm-rwave").appendChild(wv);
-    const rtm = rec.querySelector(".hm-rtime"), mm = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
-    if (au) { const up = () => rtm.textContent = isFinite(au.duration) ? (au.currentTime ? mm(au.currentTime) + " / " : "") + mm(au.duration) : ""; ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, up)); up(); }
+    const rcur = rec.querySelector(".hm-rcur"), rdur = rec.querySelector(".hm-rdur"), rbar = rec.querySelector(".hm-rbar"), rfill = rbar.firstChild, mm = t => isFinite(t) ? Math.floor(t / 60) + ":" + String(Math.floor(t % 60)).padStart(2, "0") : "0:00";
+    rec.querySelector(".hm-unext")?.addEventListener("click", () => setX(true));
+    if (au) {
+      const up = () => { rcur.textContent = mm(au.currentTime || 0); rdur.textContent = isFinite(au.duration) ? mm(au.duration) : ""; rfill.style.width = (au.duration ? au.currentTime / au.duration * 100 : 0) + "%"; };
+      ["timeupdate", "loadedmetadata", "durationchange"].forEach(ev => au.addEventListener(ev, up)); up();
+      const sk = e => { const r = rbar.getBoundingClientRect(), f = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width)); if (!au.duration) { au.addEventListener("loadedmetadata", () => { au.currentTime = f * au.duration; }, { once: true }); return; } au.currentTime = f * au.duration; up(); };
+      let bd = false; rbar.addEventListener("pointerdown", e => { bd = true; rbar.setPointerCapture(e.pointerId); if (au.paused) au.play(); sk(e); });
+      rbar.addEventListener("pointermove", e => bd && sk(e)); rbar.addEventListener("pointerup", () => bd = false);
+    }
     // phone: Follow opens a bottom sheet
     const arr = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M8 7h9v9"/></svg>';
     const links = [...fol.querySelectorAll("a.hm-chip")].map(a => { let u = a.href; if (/youtube\.com/.test(u)) u += (u.includes("?") ? "&" : "?") + "sub_confirmation=1"; return `<a class="hm-stile" href="${u}" target="_blank" rel="noopener">${a.textContent}${arr}</a>`; }).join("");
