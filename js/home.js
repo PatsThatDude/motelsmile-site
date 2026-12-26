@@ -255,9 +255,10 @@
     #home .hm-rtitle svg{flex:none;color:#ff3d7f;transition:transform .35s}
     #home .hm-np.open~.hm-rec .hm-rtitle svg,#home .hm-rec.pl-open .hm-rtitle svg{transform:rotate(180deg)}
     #home .hm-ttl{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
-    #home .hm-hfol{all:unset;cursor:pointer;display:block;flex:none;text-align:right;margin-bottom:3.5px;padding-left:12px;border-left:2px solid #3aa0ff;white-space:nowrap}
+    #home .hm-hfol{all:unset;cursor:pointer;display:block;flex:none;text-align:right;margin-bottom:1.5px;padding-left:12px;border-left:2px solid #3aa0ff;white-space:nowrap}
     #home .hm-hfol small{display:block;font:600 10px Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#3aa0ff}
     #home .hm-hfol b{display:block;font:600 15px Inter,sans-serif;color:#fff;margin-top:3px}
+    #home .hm-hfol b svg{width:12px;height:12px;margin-left:5px;color:#3aa0ff;vertical-align:0}
     #home .hm-hfol[aria-expanded=true] b{color:#3aa0ff}
     #home .hm-rtitle{margin-bottom:0}
     #home .hm-hbar>.hm-card{display:block;width:auto;padding:0;border:0;background:none;box-shadow:none;margin:0}
@@ -288,7 +289,7 @@
   #home .hm-sheet .hm-join input[type=email]{min-width:0;padding:12px 16px;font-size:15px}
   #home .hm-sheet .hm-join .hm-btn{padding:12px 20px;font-size:14px}
   #home .hm-ssoon{margin:14px 0 0;font:12px Inter,sans-serif;color:#6d6d77;text-align:center}
-  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:9px}#home .hm-hfol b{font-size:13px}#home .hm-hfol small{font-size:9px}}
+  @media (max-width:385px){#home nav ul{gap:9px}#home nav ul a{font-size:11.5px}#home .hm-brand{font-size:12px;gap:7px}#home .hm-brand img{width:22px;height:22px}#home nav .hm-wrap{gap:6px;padding:0 10px}#home .hm-rec{gap:14px}#home .hm-recbtn{width:78px;height:78px}#home .hm-rtitle{font-size:17px}#home .hm-hfol{padding-left:6px}#home .hm-hfol b{font-size:11.5px}#home .hm-hfol b svg{width:10px;height:10px;margin-left:3px}#home .hm-hfol small{font-size:8px;letter-spacing:.1em}#home .hm-ttl{gap:4px}}
 `;
   const st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
@@ -309,7 +310,7 @@
     <div class="hm-wrap">
       
       <p class="hm-eyebrow">${esc(band.from || "New York")} · Rock</p>
-      <div class="hm-ttl"><h1>Motel Smile</h1><button class="hm-hfol" aria-expanded="false"><small>Follow</small><b>@motelsmile</b></button></div>
+      <div class="hm-ttl"><h1>Motel Smile</h1><button class="hm-hfol" aria-expanded="false"><small>Tap to follow</small><b>@motelsmile<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M9 6l6 6-6 6"/></svg></b></button></div>
       <div class="hm-hbar">
         <div class="hm-rec">
           <button class="hm-recbtn" aria-label="Play Don't Mind It"><span class="hm-disc"><span><img src="img/smile-logo-96.webp" alt=""></span></span><span class="hm-badge"><svg viewBox="0 0 24 24"><path d="M6 3l15 9-15 9z" fill="currentColor"/></svg></span></button>
