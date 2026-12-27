@@ -241,7 +241,7 @@
   #home .hm-rec,#home .hm-hfol{display:none}
   #home .hm-slv.hm-art{background-size:cover;background-position:center}
   #home .hm-slv.hm-art b{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  #home .hm-disc span.hm-dart{overflow:hidden}
+  #home .hm-disc span.hm-dart{overflow:hidden;width:74%!important;height:74%!important;background:#000}
   #home .hm-disc span.hm-dart img{width:100%!important;height:100%!important;object-fit:cover}
   @media (max-width:760px){
     #home .hm-hbar{display:block}
